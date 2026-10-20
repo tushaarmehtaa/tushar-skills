@@ -10,7 +10,8 @@
     "zips:build": "node site/scripts/build-zips.mjs",
     "validate": "node scripts/validate.mjs",
     "check": "npm test && npm run zips:build && npm run validate && npm run plugin:build -- --check",
-    "skills:check": "node scripts/check-skill.mjs . --collection"
+    "skills:check": "node scripts/check-skill.mjs . --collection",
+    "openai:build": "node scripts/build-openai.mjs"
   },
   "version": "0.1.0",
   "bin": {

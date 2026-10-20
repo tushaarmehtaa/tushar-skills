@@ -14,3 +14,6 @@ evals/results/
 # Raw v2 run transcripts and full-size screenshots stay local
 workspace/redesign/v2/proof/**/*.jsonl
 workspace/redesign/v2/proof/**/*.png
+
+# generated plugin packages
+dist/
