@@ -358,3 +358,11 @@ export function logicalLineCount(text) {
   const lines = normalized.split("\n");
   return normalized.endsWith("\n") ? lines.length - 1 : lines.length;
 }
+
+// A cited web source must say when it was read, so a stale fact shows its age (QUALITY.md: date and cite).
+const CITED_URL = /https?:\/\/(?!(?:www\.)?example\.(?:com|org)|localhost|127\.0\.0\.1)[^\s)>\]"'`]+/i;
+const CHECK_DATE = /checked[^\n]{0,24}?\d{4}-\d{2}-\d{2}/i;
+
+export function citesUndatedSource(source) {
+  return CITED_URL.test(source) && !CHECK_DATE.test(source);
+}

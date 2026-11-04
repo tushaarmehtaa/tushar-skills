@@ -4,7 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { extractMarkdownLinks } from "./markdown-links.mjs";
-import { REPO_ROOT, parseSkillFile, readCatalog } from "./repository.mjs";
+import { REPO_ROOT, citesUndatedSource, parseSkillFile, readCatalog } from "./repository.mjs";
 
 function withTemporarySkill(source, assertion) {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), "slashskills-validator-"));
@@ -87,6 +87,14 @@ test("link extraction covers Markdown references and HTML but ignores code", () 
     links.some((link) => link.target.includes("not-real")),
     false,
   );
+});
+
+test("cited web sources need a check date", () => {
+  assert.equal(citesUndatedSource("See [the docs](https://supabase.com/docs/guides/api)."), true);
+  assert.equal(citesUndatedSource("See [the docs](https://supabase.com/docs/guides/api) (checked 2026-11-04)."), false);
+  assert.equal(citesUndatedSource("## Sources checked 2026-11-04\n\n- https://posthog.com/docs"), false);
+  assert.equal(citesUndatedSource("Point it at https://example.com/callback or http://localhost:3000."), false);
+  assert.equal(citesUndatedSource("No links here."), false);
 });
 
 test("runtime verification records match catalog tested support", () => {

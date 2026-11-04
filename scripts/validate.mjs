@@ -9,6 +9,7 @@ import {
   README_CATALOG_START,
   README_PATH,
   REPO_ROOT,
+  citesUndatedSource,
   expectedReadmeCatalogBlock,
   getSkillDirectories,
   listRegularFiles,
@@ -17,7 +18,7 @@ import {
   readCatalog,
 } from "./repository.mjs";
 
-const EXPECTED_SKILL_COUNT = 35;
+const EXPECTED_SKILL_COUNT = 34;
 const ALLOWED_FRONTMATTER = new Set([
   "name",
   "description",
@@ -51,12 +52,11 @@ const CLAUDE_APP_SKILLS = new Set([
   "ai-cost-audit",
   "cold-outreach",
   "decision-doc",
+  "fact-check",
   "fundraising",
   "humanize",
   "who-to-sell-to",
-  "landing-copy",
   "product-spec",
-  "product-teardown",
   "skill-creator",
   "ui-copy",
   "user-insights",
@@ -339,7 +339,19 @@ function validateLinksAndReferences(slug) {
   }
 }
 
+function validateSourceDates(slug) {
+  const skillRoot = path.join(REPO_ROOT, slug);
+  for (const filePath of listRegularFiles(skillRoot).filter((file) => file.endsWith(".md"))) {
+    const source = fs.readFileSync(filePath, "utf8");
+    if (citesUndatedSource(source)) {
+      const displayPath = `${slug}/${path.relative(skillRoot, filePath).split(path.sep).join("/")}`;
+      addError(`${displayPath}: cites web sources without a check date (add "checked YYYY-MM-DD")`);
+    }
+  }
+}
+
 function validateReferenceQuality(slug) {
+  validateSourceDates(slug);
   const referencesRoot = path.join(REPO_ROOT, slug, "references");
   if (!fs.existsSync(referencesRoot)) return;
 
