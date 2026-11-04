@@ -1,0 +1,24 @@
+:root { --bg: #050507; --text: #fff; --accent: #2F6FEB; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: "Geist", sans-serif;
+  background-image: radial-gradient(circle, rgba(255,255,255,.08) 1px, transparent 1px); background-size: 22px 22px; }
+h1, h2 { font-family: "Instrument Serif", serif; font-weight: 400; letter-spacing: -0.05em; }
+h1 em, h2 em { font-style: italic; }
+.hero { position: relative; padding: 140px 24px; text-align: center; overflow: hidden; }
+.hero .glow { position: absolute; left: 50%; top: -200px; width: 900px; height: 600px; transform: translateX(-50%);
+  background: radial-gradient(ellipse at top, rgba(120,119,198,0.35), transparent 70%); filter: blur(60px); }
+.hero .art { position: absolute; inset: 0; background: url(assets/monet-garden.jpg) center/cover; opacity: .25; mix-blend-mode: screen; }
+.eyebrow { font-family: "Geist Mono", monospace; font-size: 11px; color: rgba(255,255,255,.4); text-transform: uppercase; }
+.crumb { font-family: "Geist Mono", monospace; font-size: 12px; color: rgba(255,255,255,.5); }
+.muted { color: rgba(255,255,255,.6); } .subtle { color: rgba(255,255,255,.7); } .faint { color: rgba(255,255,255,.8); }
+.dim { color: rgba(255,255,255,.55); } .ghost { color: rgba(255,255,255,.45); }
+.panel { border: 1px solid rgba(255,255,255,.08); border-radius: 24px; padding: 32px; background: rgba(255,255,255,.03); corner-shape: squircle; }
+.card { border: 1px solid rgba(255,255,255,.1); border-radius: 20px; padding: 24px; background: rgba(255,255,255,.04); corner-shape: squircle; }
+.card .inner { border: 1px solid rgba(255,255,255,.06); border-radius: 14px; padding: 16px; corner-shape: squircle; }
+.tag { display: inline-block; border: 1px solid rgba(255,255,255,.12); border-radius: 999px; padding: 2px 8px; font-size: 10px; font-family: "Geist Mono"; }
+.meta { display: flex; justify-content: space-between; font: 10px "Geist Mono", monospace; color: rgba(255,255,255,.35); }
+.btn { corner-shape: squircle; border-radius: 16px; padding: 12px 20px; background: var(--accent); color: #fff; }
+.section { border-top: 1px solid rgba(255,255,255,.08); padding: 96px 24px; }
+.pixel-loader { display: grid; grid-template-columns: repeat(3, 6px); gap: 2px; }
+.pixel-loader i { width: 6px; height: 6px; background: #fff; animation: px 900ms steps(3) infinite; }
+@keyframes px { 0% { opacity: .2 } 100% { opacity: 1 } }
+.ascii { position: absolute; inset: 0; font: 8px/8px "Geist Mono"; color: rgba(255,255,255,.3); white-space: pre; pointer-events: none; }
