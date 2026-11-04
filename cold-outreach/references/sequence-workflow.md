@@ -62,3 +62,4 @@ Test one meaningful variable at a time when volume supports interpretation. Pred
 - Is the final touch actually final?
 - Does total contact pressure remain proportionate?
 - Are suppression and jurisdiction rules enforced across tools?
+- Does the sending domain meet the bulk rows in [deliverability and sender rules](deliverability.md), including one-click unsubscribe?

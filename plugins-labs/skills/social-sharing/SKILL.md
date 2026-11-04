@@ -12,14 +12,14 @@ Make each important URL describe itself accurately when crawled or shared. Treat
 
 Use the narrowest mode that satisfies the request:
 
-- **Audit** — inspect existing metadata and report defects without editing.
-- **Repair** — correct specific routes, images, or share actions.
-- **Implement** — add a complete metadata path for a new or uncovered site.
+- **Audit:** inspect existing metadata and report defects without editing.
+- **Repair:** correct specific routes, images, or share actions.
+- **Implement:** add a complete metadata path for a new or uncovered site.
 
 Choose the coverage separately:
 
-- **Representative** — sample every distinct metadata behavior and route family. Use this by default for open-ended audits.
-- **Exhaustive** — enumerate every finite public route and preview-image response when the user requests complete verification or the release risk warrants it. For unbounded dynamic routes, define the finite source set, query boundary, and snapshot time; report routes that could not be enumerated or fetched.
+- **Representative:** sample every distinct metadata behavior and route family. Use this by default for open-ended audits.
+- **Exhaustive:** enumerate every finite public route and preview-image response when the user requests complete verification or the release risk warrants it. For unbounded dynamic routes, define the finite source set, query boundary, and snapshot time; report routes that could not be enumerated or fetched.
 
 Inventory the framework, router, rendering mode, deployment origin, locales, dynamic route families, metadata helpers, image assets or endpoints, and existing share-link components. In representative mode, select routes for each metadata behavior rather than checking only the homepage. In exhaustive mode, preserve an enumeration manifest with every resolved URL and image endpoint.
 
@@ -40,13 +40,19 @@ Do not generate share controls merely because metadata exists. When controls are
 
 ## Implement using the repository's stack
 
-Use the framework's supported metadata mechanism and current project version. Inspect installed dependencies and local type definitions before choosing an API.
+Use the framework's supported metadata mechanism for the version installed in the project. Inspect installed dependencies and local type definitions before choosing an API.
 
 ### Framework metadata APIs
 
 For frameworks with first-class metadata support, implement shared defaults in the root layout or document and route-specific metadata beside the route's data loader. Include canonical identity and explicit absolute-image resolution. Keep metadata generation aligned with not-found and permission behavior.
 
 For Next.js App Router, prefer `metadataBase`, `alternates.canonical`, `openGraph`, `twitter`, and `generateMetadata` where supported by the installed version. Derive dynamic metadata from the same validated record used to render the page. Await asynchronous data and encode image-endpoint parameters with `URLSearchParams`.
+
+For Next.js App Router preview images, check for the `opengraph-image` and `twitter-image` file conventions before writing an image route. Use a static `opengraph-image.(jpg|jpeg|png|gif)` with an `opengraph-image.alt.txt` beside it, or a generated `opengraph-image.(js|ts|tsx)` that exports `alt`, `size`, and `contentType` and returns an `ImageResponse` from `next/og`. Next.js then emits the image URL, type, width, height, and alt tags. Rules that bite (checked 2026-11-04 against the docs for v16.x; confirm against the installed version):
+
+- The build fails if a static `opengraph-image` file exceeds 8 MB or a `twitter-image` file exceeds 5 MB.
+- Since v16.0.0, `params` passed to a generated image is a Promise. Await it.
+- Generated images are statically optimized at build time unless they use request-time APIs or uncached data. A per-record image needs the record's params and data that stays fresh, or it serves a stale card.
 
 For Pages Router, Astro, Remix, SvelteKit, or another framework, inspect the project's existing head/metadata convention. If specialist implementation details are uncertain or version-sensitive, consult the framework's installed docs or official documentation rather than improvising a partial endpoint.
 
@@ -84,7 +90,11 @@ The exact emitted tags depend on framework and page type, but the resolved docum
 <meta name="twitter:card" content="summary_large_image" />
 ```
 
+1200x630 (1.91:1) is a safe default, checked 2026-11-04. LinkedIn requires at least 1200x627, recommends 1.91:1, and caps the file at 5 MB. The Next.js `opengraph-image` docs use 1200x630. X's card documentation page returned 404 on that date, so do not cite X docs for card sizes; confirm the X card with a real post or the compose preview.
+
 Add platform-specific title, description, and image tags when the platform behavior or product requirements justify them. Do not assume one platform's fallback behavior is permanent.
+
+Google also picks Search and Discover thumbnails from `og:image` and schema.org image markup, so a wrong or tiny `og:image` is a search problem too. Google warns against generic images such as a site logo, images with text, and extreme aspect ratios for that use. A text-heavy share card can be right for social and weak as a search thumbnail. When search appearance matters, also give the page's main entity a representative schema.org `image` or `primaryImageOfPage`, and report the tradeoff. Route wider search work to the `search-ready` skill.
 
 Canonical and `og:url` values must follow the same normalization policy for scheme, host, path, locale, slash, pagination, and tracking parameters. Private or noindex pages need an explicit sharing policy rather than accidental global defaults.
 
@@ -128,6 +138,16 @@ Use the repository's build or development path when safe, then check representat
 
 ## Verify after deployment
 
-Fetch public URLs because crawlers cannot access localhost and deployment configuration may change origins or caching. Inspect response HTML and images before using current platform debuggers or a real share as a final confirmation. Record which public routes were checked and any cache refresh still pending.
+Fetch public URLs because crawlers cannot access localhost and deployment configuration may change origins or caching. Inspect response HTML and images before using a platform's own inspector (for example LinkedIn Post Inspector) or a real share as a final confirmation. For X, use a real post or the compose preview. Record which public routes were checked and any cache refresh still pending.
 
 Do not claim completion when only source tags were inspected or when the production origin remains unknown.
+
+## Sources checked 2026-11-04
+
+Re-check before relying on them if this date is more than about 90 days old or the installed framework version differs.
+
+- LinkedIn link preview image requirements (page last updated about 2023): https://www.linkedin.com/help/linkedin/answer/a521928
+- LinkedIn Post Inspector: https://www.linkedin.com/post-inspector/
+- Next.js `opengraph-image` and `twitter-image` conventions (docs updated 9 Jul 2026): https://nextjs.org/docs/app/api-reference/file-conventions/metadata/opengraph-image
+- Google preferred image from schema.org or `og:image` (doc change 2 Mar 2026): https://developers.google.com/search/docs/appearance/google-images#specify-preferred-image
+- X summary card docs, 404 on the check date: https://docs.x.com/x-for-websites/cards/overview/summary-card-with-large-image

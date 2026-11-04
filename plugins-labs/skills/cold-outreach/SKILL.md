@@ -25,7 +25,7 @@ Do not create a campaign when one message is enough.
 4. Draft the shortest message that can establish relevance and make the ask. Use length and subject-line guidance as defaults, not universal laws.
 5. For a sequence, give every touch a different job and widening space where appropriate. Define stop conditions before copy.
 6. For reply handling, match the state: answer the question, reduce friction, propose the next step, or stop. Never continue after an opt-out.
-7. Check sender identity, authentication, list provenance, suppression handling, required identification/opt-out language, and applicable jurisdiction before recommending volume. If jurisdiction or recipient type is unknown, flag the legal uncertainty rather than declaring compliance.
+7. Before recommending any volume or tool-run sequence, read [deliverability and sender rules](references/deliverability.md) and check sender identity, SPF/DKIM/DMARC, list provenance, suppression handling, one-click opt-out, spam-rate exposure, and applicable jurisdiction. Say plainly when the plan would send cold email at volume from the primary domain. If jurisdiction or recipient type is unknown, flag the legal uncertainty rather than declaring compliance.
 8. Read copy aloud. Remove generic flattery, throat-clearing, fake scarcity, hidden asks, manipulative guilt, and unsupported claims.
 
 Ask only for a missing fact that materially changes the message. If a fact is useful but non-blocking, draft with a clearly marked confirmation note.
@@ -34,6 +34,7 @@ Ask only for a missing fact that materially changes the message. If a fact is us
 
 - For a single message or audit, read [single-message patterns](references/single-email-workflow.md). Read [single-message examples](references/single-email-reference.md) only when an example is useful.
 - For a sequence, read [sequence design](references/sequence-workflow.md). Read [sequence examples](references/sequence-reference.md) only when needed.
+- For volume, a sequencing tool, or a deliverability audit, read [deliverability and sender rules](references/deliverability.md). Its Gmail, Yahoo, and Outlook.com rules carry a check date; re-fetch the sources if that date is more than 90 days old.
 
 References are heuristic libraries, not mandatory workflows. This file is authoritative.
 
@@ -57,3 +58,4 @@ For a sequence, return a table with touch, timing rationale, channel, purpose, c
 - Opt-out, bounce, reply, referral, and out-of-office states have stop or routing rules.
 - Research notes are not mixed into send-ready copy.
 - Any timing, benchmark, deliverability, or legal claim is sourced and dated or presented as a testable default.
+- Volume recommendations state which sender-rule rows apply (one-to-one or bulk) and the sending domain they put at risk.

@@ -1,6 +1,6 @@
 # Dodo pricing, checkout, and portal
 
-Read this reference after detecting the official SDK version and existing provider. Current primary documentation uses the `dodopayments` package and Checkout Sessions API; verify names against the installed version.
+Read this reference after detecting the official SDK version and existing provider. Dodo's docs use the `dodopayments` package and the Checkout Sessions API (checked 2026-11-04 against `dodopayments` 2.61.1). If the installed version differs or this date is more than 90 days old, re-check the SDK's `client.d.ts` and [the checkout session docs](https://docs.dodopayments.com/developer-resources/checkout-session) before copying a field name. For raw API shapes, prefer Dodo's official agent skill (`dodopayments/skills`) if installed, otherwise the docs.
 
 ## Contents
 
@@ -29,19 +29,33 @@ export const BILLING_PRODUCTS = {
 } as const;
 ```
 
-Keep explicit test/live mappings and initialize the client with the detected environment:
+A credit pack can be an app-ledger grant (as above) or a Dodo credit entitlement. Choose the source of truth before writing the mapping: see [credits](implementation-guide.md#credits).
+
+Keep explicit test/live mappings and fail closed on the environment. The SDK's `environment` option defaults to `live_mode`, so an unset `DODO_PAYMENTS_ENVIRONMENT` cast to the union type silently talks to live. A typo such as `test` resolves to no base URL at all. `DODO_PAYMENTS_BASE_URL`, when set, overrides the environment (checked 2026-11-04: `dodopayments` 2.61.1 `client.js`).
 
 ```typescript
 import DodoPayments from 'dodopayments';
 
+const DODO_ENVIRONMENTS = ['test_mode', 'live_mode'] as const;
+type DodoEnvironment = (typeof DODO_ENVIRONMENTS)[number];
+
+function requireDodoEnvironment(): DodoEnvironment {
+  const value = process.env.DODO_PAYMENTS_ENVIRONMENT;
+  if (!DODO_ENVIRONMENTS.includes(value as DodoEnvironment)) {
+    throw new Error('DODO_PAYMENTS_ENVIRONMENT must be exactly test_mode or live_mode');
+  }
+  return value as DodoEnvironment;
+}
+
 export const dodo = new DodoPayments({
   bearerToken: process.env.DODO_PAYMENTS_API_KEY,
-  environment: process.env.DODO_PAYMENTS_ENVIRONMENT as 'test_mode' | 'live_mode',
+  environment: requireDodoEnvironment(),
+  baseURL: null, // ignore DODO_PAYMENTS_BASE_URL so the validated environment decides
   webhookKey: process.env.DODO_PAYMENTS_WEBHOOK_KEY,
 });
 ```
 
-Use environment values supported by the installed SDK. Do not expose API/webhook keys.
+Run the check at module load or boot so a misconfigured deploy refuses to start instead of failing on the first checkout. Do not add a fallback value. Log the resolved environment name at startup, never the keys. Do not expose API or webhook keys to the browser.
 
 ## Checkout session
 
@@ -77,7 +91,7 @@ Validate authenticated customer fields, allowed return origin, existing subscrip
 
 ## Customer portal
 
-Current official SDK patterns create a portal session from the stored Dodo customer ID:
+Create a portal session from the stored Dodo customer ID. The SDK signature is `customerPortal.create(customerId, { return_url, send_email })` and the response field is `link` (checked 2026-11-04: [create customer portal session](https://docs.dodopayments.com/api-reference/customers/create-customer-portal-session.md)).
 
 ```typescript
 export async function POST(req: Request) {
@@ -105,6 +119,7 @@ Show current period end, scheduled cancellation, on-hold/payment-update action, 
 
 - Unknown/tampered product keys are rejected.
 - Test/live IDs and keys cannot mix.
+- Boot fails when `DODO_PAYMENTS_ENVIRONMENT` is unset, empty, or any value other than `test_mode` or `live_mode`.
 - Authenticated checkout metadata maps to the correct account and server catalog.
 - Return UI remains pending until verified state changes and times out cleanly.
 - Portal denies users without the stored customer and never accepts another customer ID.

@@ -12,7 +12,7 @@ Make the primary task usable on narrow, zoomed, touch, keyboard, and reduced-mot
 
 This skill owns viewport-dependent layout, reflow, overflow, touch ergonomics, focus visibility, mobile navigation behavior, and responsive verification.
 
-It does not rewrite the proposition, remove product requirements, invent a mobile-only conversion funnel, or replace the project's visual system. Use `landing-page` or `interface-design` first when the underlying information architecture or interface job is wrong.
+It does not rewrite the proposition, remove product requirements, invent a mobile-only conversion funnel, or replace the project's visual system. Fix the underlying information architecture or interface job first, with `landing-page` for a marketing page.
 
 ## Choose the mode
 

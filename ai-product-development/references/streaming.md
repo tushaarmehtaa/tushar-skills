@@ -1,103 +1,99 @@
-# Vercel AI SDK streaming
+# Vercel AI SDK: version traps for billing, validation and aborts
 
-Read this reference only for streamed chat/generation. Detect the installed `ai` and `@ai-sdk/react` major versions first; AI SDK UI changed substantially in v5, and older `ai/react`, input helpers, `maxTokens`, and data-stream examples should not be copied into current projects.
+Read this when the project uses the Vercel AI SDK (`ai`). It holds only rules that change behavior and that the SDK's own docs do not flag as billing or security risks. It is not an API reference.
+
+Facts below were checked on 2026-11-04 against AI SDK 7 (`ai` 7.0.162 on npm). Before acting on one, re-check the source if that date is more than about 90 days old or the installed major is not 5, 6 or 7.
 
 ## Contents
 
-- [Choose the protocol](#choose-the-protocol)
-- [Server route](#server-route)
-- [Client state](#client-state)
-- [Cancellation and charging](#cancellation-and-charging)
-- [Version migration](#version-migration)
+- [Route API shapes](#route-api-shapes)
+- [Usage semantics by major](#usage-semantics-by-major)
+- [Other v7 renames that touch this skill](#other-v7-renames-that-touch-this-skill)
+- [Validate client messages](#validate-client-messages)
+- [Abort and disconnect](#abort-and-disconnect)
+- [Caps](#caps)
+- [Identity in tool handlers](#identity-in-tool-handlers)
 - [Verification](#verification)
+- [Sources checked 2026-11-04](#sources-checked-2026-11-04)
 
-## Choose the protocol
+## Route API shapes
 
-- Use a UI-message stream for chat, tools, metadata, and resumable UI state.
-- Use a text stream for simple single-output generation.
-- Use a background job for work that outlives the request/runtime.
+1. Read the installed major from the lockfile or `npm ls ai @ai-sdk/react`. Do not infer it from `package.json` ranges alone.
+2. For route handlers, `useChat`, transports, message parts and tool definitions, use Vercel's official `ai-sdk` agent skill when installed (`npx skills add vercel/ai`). Otherwise read the docs for the installed major. Do not copy examples from a different major.
+3. For a v6 to v7 upgrade, use the `migrate-ai-sdk-v6-to-v7` skill from the same repository or the v7 migration guide and its codemods (`npx @ai-sdk/codemod v7`). Finish the migration. An import-only change leaves deprecated behavior in place.
 
-Node runtimes can stream; Edge is not universally required. Choose runtime from provider/SDK compatibility, duration, networking, and deployment limits.
+v7 is ESM-only and requires Node.js 22 or later. A CommonJS project or an older Node runtime cannot take the upgrade without those changes first.
 
-## Server route
+## Usage semantics by major
 
-Current AI SDK patterns use `maxOutputTokens` and `toUIMessageStreamResponse()` for chat. Validate the request and convert UI messages according to the installed version.
+The billing trap: the meaning of `usage` flipped in v7.
 
-```typescript
-import { convertToModelMessages, streamText, type UIMessage } from 'ai';
-import { anthropic } from '@ai-sdk/anthropic';
-import { z } from 'zod';
+| What you need | v5 and v6 | v7 |
+| --- | --- | --- |
+| Tokens across all steps (bill on this) | `totalUsage` | `usage` (`totalUsage` is a deprecated alias) |
+| Tokens for the last step only | `usage` | `finalStep.usage` |
+| Cache-read and reasoning tokens | top-level `cachedInputTokens`, `reasoningTokens` (deprecated in v6) | `inputTokenDetails.cacheReadTokens`, `outputTokenDetails.reasoningTokens` (top-level fields removed) |
+| Tool calls, sources, files across steps | per-step arrays; top-level holds the last step | top-level accumulates all steps; `finalStep.*` holds the last |
 
-const Body = z.object({ messages: z.array(z.custom<UIMessage>()).max(100) });
+Rules:
 
-export async function POST(req: Request) {
-  const user = await requireUser(req);
-  const parsed = Body.safeParse(await req.json());
-  if (!parsed.success) {
-    return Response.json({ error: 'Invalid request' }, { status: 400 });
-  }
+- On v5 or v6, settling credits on `usage` under-bills every multi-step tool run. Settle on `totalUsage`.
+- After a v6 to v7 upgrade, code that charged per tool call by iterating the top-level `toolCalls` now sees every step, not one. Re-check any count-based charge.
+- Price cache reads and reasoning tokens from the detail fields of the installed major. Missing fields read as `undefined`, which silently becomes zero in arithmetic.
 
-  const reservation = await reserveUsage(user.id, 'chat', req.headers.get('idempotency-key'));
+## Other v7 renames that touch this skill
 
-  const result = streamText({
-    model: anthropic(process.env.AI_MODEL!),
-    messages: await convertToModelMessages(parsed.data.messages),
-    maxOutputTokens: 1024,
-    abortSignal: req.signal,
-    onFinish: async ({ usage, finishReason }) => {
-      await settleUsage(reservation.id, { usage, finishReason });
-    },
-    onAbort: async () => {
-      await releaseOrSettlePartialUsage(reservation.id);
-    },
-  });
+| v5 and v6 | v7 | Note |
+| --- | --- | --- |
+| `onFinish` | `onEnd` | `onFinish` is a deprecated alias. If both are set, `onEnd` takes precedence. |
+| `onStepFinish` | `onStepEnd` | Deprecated alias kept. |
+| `system` | `instructions` | Codemod: `v7/rename-system-to-instructions`. |
+| `stepCountIs(n)` | `isStepCount(n)` | Used in `stopWhen`. |
+| `result.toUIMessageStreamResponse()` | `createUIMessageStreamResponse({ stream: toUIMessageStream({ stream: result.stream }) })` | Result methods (`toUIMessageStreamResponse`, `pipeUIMessageStreamToResponse`, `toTextStreamResponse`, `pipeTextStreamToResponse`, `toUIMessageStream`) still work in v7 with warnings and are removed in the next major. |
+| `result.fullStream` | `result.stream` | Codemod: `rename-full-stream-to-stream`. |
 
-  return result.toUIMessageStreamResponse();
-}
-```
+During a half-finished migration, do not split settlement across `onFinish` and `onEnd`. Keep it in one callback.
 
-Adapt callback names/types to the installed SDK. Ensure settlement failures are observable and recoverable; provider callbacks must not be the only durable accounting record.
+## Validate client messages
 
-## Client state
+- `z.array(z.custom<UIMessage>())` validates nothing. `z.custom` with no predicate accepts any value.
+- Use `validateUIMessages` (throws) or `safeValidateUIMessages` (returns a result) from `ai`. Pass the same `tools`, `dataSchemas` and `metadataSchema` the route uses, so tool parts and custom parts are checked against real schemas. Confirm the installed major exports them.
+- Shape validation does not make client history trustworthy. A client can send forged assistant messages, tool outputs or approval parts. When chats are persisted, load history from the server store by chat ID and accept only the new user message from the client.
+- Cap message count and total size before validation work.
 
-Current `useChat` comes from `@ai-sdk/react`, uses transport-based configuration, does not own text-input state, and returns status such as `submitted`, `streaming`, `ready`, and `error`.
+## Abort and disconnect
 
-```tsx
-'use client';
+On v7 `streamText` (checked 2026-11-04):
 
-import { useChat } from '@ai-sdk/react';
-import { DefaultChatTransport } from 'ai';
-import { useState } from 'react';
+- When `abortSignal` fires during streaming, pending result promises such as `text` and `steps` reject with the abort reason. They do not wait for `onAbort`.
+- `onAbort` receives `steps`: the steps that finished before the abort. Usage for the step in flight is not in it.
+- Settle aborted runs inside `onAbort` from the completed steps, plus your stated policy for the in-flight step (charge the reserved estimate, charge nothing, or reconcile later from provider usage reports). Do not assume `onEnd` runs for an aborted run. The docs route aborts to `onAbort`.
+- `finishReason` includes `interrupted` and `error`. Map each to a settlement rule.
+- Whether a browser disconnect reaches `req.signal` depends on the runtime and host. Observe it in server logs on the deployed target. If the product keeps generating after disconnect (to persist the answer), settlement must still run.
 
-export function Chat() {
-  const [input, setInput] = useState('');
-  const { messages, sendMessage, status, error, stop, regenerate } = useChat({
-    transport: new DefaultChatTransport({ api: '/api/chat' }),
-  });
+## Caps
 
-  const busy = status === 'submitted' || status === 'streaming';
-  // Render message parts for the installed SDK, including tool and error parts.
-  // Keep the Stop action available while busy and Retry/Regenerate after failure.
-  return null;
-}
-```
+- `streamText` stops after one step unless `stopWhen` allows more (v7 default `isStepCount(1)`). Every multi-step loop needs an explicit step cap.
+- Set `maxOutputTokens`. The v7 `timeout` option accepts `totalMs`, `stepMs`, `firstChunkMs`, `chunkMs`, `toolMs` and per-tool limits. Confirm the installed major supports it before relying on it.
+- The reservation equals the cost of these caps at worst case. Raising a cap without raising the reservation reopens overspend.
 
-Render `parts`, not a legacy flat `message.content`, when using current UI messages. Distinguish submitted/no-token state from active streaming and partial completion.
+## Identity in tool handlers
 
-## Cancellation and charging
-
-Pass the request abort signal upstream and expose Stop. Navigation/unmount alone may not provide durable accounting. For fixed-cost work, atomically reserve before starting and capture/release afterward. For metered work, settle actual usage, including partial/cancelled output, according to product policy. Concurrent requests must not overspend.
-
-## Version migration
-
-When an existing app uses `ai/react`, `handleInputChange`, `handleSubmit`, `isLoading`, `toDataStreamResponse`, or `maxTokens`, consult the installed-major migration guide. Do not perform a partial API migration that changes only imports.
+v7 adds `runtimeContext` (shared server-side state through the loop) and `toolsContext` (per-tool typed context declared with `contextSchema`). Pass actor, tenant and scoped permissions there, not in tool input. On earlier majors, close over server-derived identity when constructing the tools for each request. Either way, the handler still re-checks resource state and policy at execution time.
 
 ## Verification
 
-- Authorized and unauthorized requests are decided before stream creation.
-- Invalid message shapes and oversized context are rejected.
-- First-token delay, partial tokens, tool parts, finish, refusal, and error states render.
-- Stop aborts upstream work; disconnect behavior is observed in server logs.
-- Duplicate/concurrent requests respect idempotency and usage reservations.
-- Settlement handles success, length, tool completion, cancellation, and provider error.
-- Target runtime streams without buffering and passes lint/type/test/build.
+- A two-step tool run settles on the all-steps total, checked against provider usage logs.
+- An aborted run settles from completed steps, and the in-flight step follows the stated policy.
+- A forged assistant or tool part in the request body is rejected or ignored.
+- `onFinish` and `onEnd` are not both registered for settlement.
+- No deprecated helper remains in new code on v7. Run the repository's lint, type, test and build commands.
+
+## Sources checked 2026-11-04
+
+- https://ai-sdk.dev/docs/migration-guides/migration-guide-7-0 (Node 22, ESM-only, `onEnd`, `instructions`, `isStepCount`, stream helpers, multi-step result shape, usage fields, codemods, migration skill)
+- https://ai-sdk.dev/docs/reference/ai-sdk-core/stream-text (`abortSignal`, `onAbort`, `onEnd`, `finishReason`, `stopWhen` default, `timeout`, `toolsContext`)
+- https://ai-sdk.dev/docs/reference/ai-sdk-core/validate-ui-messages (`validateUIMessages`, `safeValidateUIMessages`)
+- https://ai-sdk.dev/docs/agents/overview (`runtimeContext`, `toolsContext`)
+- https://skills.sh/vercel/ai (`ai-sdk` and `migrate-ai-sdk-v6-to-v7` skills)
+- npm registry, `npm view ai version` (7.0.162)

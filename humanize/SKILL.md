@@ -12,7 +12,7 @@ Make prose sound like its author writing clearly, not like a different fashionab
 
 Use this skill for voice preservation and synthetic-writing patterns.
 
-- Use `landing-copy`, `cold-outreach`, `readme`, or `ui-copy` when the primary job is creating or correcting that format's substance.
+- Use `landing-page`, `cold-outreach`, `readme`, or `ui-copy` when the primary job is creating or correcting that format's substance.
 - Use `remove-ai-slop` for rendered interface patterns and cross-route design convergence.
 - Use an article-development workflow when the argument, reporting, or structure needs major editorial work before a prose pass.
 

@@ -45,7 +45,7 @@ Do not manufacture a specific time merely to satisfy a formula. A direct yes/no 
 
 ## Deliverability and compliance check
 
-Before volume, verify sending-domain authentication with the actual provider, mailbox reputation, bounce handling, suppression, opt-out processing, sender identification, list provenance, recipient type, and applicable jurisdictions. Use current provider and regulator documentation. Do not diagnose delivery from open rates alone; privacy features make opens unreliable.
+Before volume, verify sending-domain authentication with the actual provider, mailbox reputation, bounce handling, suppression, opt-out processing, sender identification, list provenance, recipient type, and applicable jurisdictions. Use the dated Gmail, Yahoo, and Outlook.com table in [deliverability and sender rules](deliverability.md), and the regulator's own pages for legal requirements. Do not diagnose delivery from open rates alone; privacy features make opens unreliable.
 
 ## Audit questions
 

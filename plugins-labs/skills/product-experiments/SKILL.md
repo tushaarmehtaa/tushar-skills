@@ -42,7 +42,7 @@ If inputs are unavailable, state what can be designed now and what must be measu
 1. Inspect the product, event taxonomy, identity model, analytics, flag system, existing experiments, and deployment constraints.
 2. Choose assignment and exposure units that match the causal question. Address anonymous-to-authenticated identity, group assignment, repeat exposure, interference, and concurrent experiments.
 3. Implement deterministic assignment or the provider's documented mechanism. Preserve assignment across requests and devices as required.
-4. Capture one deduplicated exposure record at the point treatment can affect behavior. Include experiment key, version, variant, subject, timestamp, and relevant context. Do not substitute flag evaluation for exposure.
+4. Capture one deduplicated exposure record at the point treatment can affect behavior. Include experiment key, version, variant, subject, timestamp, and relevant context. Flag evaluation is valid exposure only when it happens at that point. Some providers record evaluation as exposure by default (PostHog does, checked 2026-11-04), so either evaluate exactly where treatment applies or switch the experiment to a custom exposure event fired there. Never let an early, prefetch, or layout-level evaluation stand in for exposure.
 5. Instrument outcomes and guardrails with testable schemas. Verify that exposure joins to outcomes and that control/treatment event semantics match.
 6. Launch at a safe initial allocation. Monitor errors, latency, data loss, sample-ratio mismatch, and guardrails before widening.
 7. Analyze only after the planned maturity window unless a kill condition fires. Report effect size and uncertainty, not just significance. Check sample-ratio mismatch, missingness, novelty/carryover, peeking, multiple comparisons, censoring, and segment exploration.
@@ -51,7 +51,9 @@ If inputs are unavailable, state what can be designed now and what must be measu
 
 ## Provider guidance
 
-- If PostHog is already selected, read [PostHog implementation](references/posthog.md) if present. If it is absent, inspect installed versions and use current official documentation rather than copying remembered SDK code.
+- If PostHog is already selected, read [PostHog experiment adapter](references/posthog.md) before placing flag evaluation or exposure. For PostHog setup, identity, capture, and server flushing, use the `analytics` skill's PostHog reference when available.
+- For any other provider, inspect installed versions and read its docs for what counts as exposure and how it deduplicates. Record the source URL and check date in the brief rather than copying remembered SDK code.
+- Re-check a dated provider fact before relying on it if the date is more than about 90 days old or the installed SDK version differs.
 - If the measurement layer is missing, use an available analytics capability or provide a minimal vendor-neutral event contract and identify the implementation blocker.
 
 ## Safety

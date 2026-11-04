@@ -8,7 +8,7 @@ Use this reference for technical audit, implementation, or verification after th
 - [Crawl and response behavior](#crawl-and-response-behavior)
 - [Indexing signals](#indexing-signals)
 - [Rendering and content](#rendering-and-content)
-- [Structured data and previews](#structured-data-and-previews)
+- [Structured data](#structured-data)
 - [Site-type branches](#site-type-branches)
 - [Implementation and verification](#implementation-and-verification)
 
@@ -51,7 +51,7 @@ For each route class, reconcile:
 
 Canonical URLs are hints, not commands. Avoid adding self-canonicals mechanically before resolving host, parameter, pagination, syndication, and locale semantics.
 
-Sitemap `priority` and `changefreq` are not substitutes for architecture or truthful modification dates. Follow current search-engine documentation for supported fields.
+Sitemap `priority` and `changefreq` are not substitutes for architecture or truthful modification dates. Follow each search engine's sitemap documentation, fetched at run time, for supported fields.
 
 ## Rendering and content
 
@@ -67,15 +67,18 @@ Use one clear page title and a logical heading structure, but do not fail pages 
 
 For performance, distinguish field data from lab data and name the tested device/network/template. Connect issues to crawl/render/user outcomes rather than treating framework patterns as proof of poor performance.
 
-## Structured data and previews
+## Structured data
 
 - Select schema types that match visible content and entity meaning.
-- Check required/recommended properties against current official search-feature documentation.
+- Check required/recommended properties against Google's search gallery and feature pages, fetched at run time. A type missing from the gallery earns no Google rich result.
 - Validate JSON syntax/schema structure and search-feature eligibility separately.
-- Do not add FAQ, HowTo, Product, Review, or Organization markup merely to earn a checklist point.
+- FAQ and HowTo markup earn no Google rich result. FAQ rich results stopped showing 7 May 2026 and Google removed the FAQ docs 15 Jun 2026. HowTo rich results were removed before that. Keep FAQ content where it answers real reader questions. Do not add FAQPage or HowTo markup to win a rich result, and do not report its absence as a defect. Existing valid markup earns nothing in Google and is not urgent to remove.
+- Do not add Product, Review, or Organization markup merely to earn a checklist point.
 - Keep values consistent with visible content and canonical URLs.
 
-For social previews, test the resolved metadata and image on representative routes. Verify absolute URL, fetchability, dimensions/file constraints from current platform documentation, fallback behavior, and localization.
+### Preferred image
+
+Social cards, share links, and platform preview rules belong to the `social-sharing` skill. One overlap stays here: Google picks Search and Discover thumbnails from schema.org markup (`primaryImageOfPage`, or `image` on the main entity) and the `og:image` tag. Google advises a relevant, representative, high-resolution image and warns against generic images such as a site logo, images with text, and extreme aspect ratios. Flag a missing, generic, blocked, or tiny preferred image as a search finding and route the image fix to the `social-sharing` skill.
 
 ## Site-type branches
 
@@ -97,6 +100,14 @@ After change:
 2. deploy or use an authorized preview;
 3. fetch final and representative edge URLs;
 4. verify headers, redirects, rendered HTML, robots, sitemap, canonical/hreflang, metadata, and schema;
-5. run current official validators where applicable;
+5. run the search engines' own validators where applicable (for Google: Rich Results Test and URL Inspection);
 6. compare field/lab performance only with equivalent conditions;
 7. record changes that require recrawl/reprocessing and avoid promising a timing outcome.
+
+## Sources checked 2026-11-04
+
+Re-check before relying on them if this date is more than about 90 days old.
+
+- FAQ deprecation (8 May 2026 entry) and FAQ docs removal (15 Jun 2026 entry): https://developers.google.com/search/updates
+- Rich results Google supports: https://developers.google.com/search/docs/appearance/structured-data/search-gallery
+- Preferred image from schema.org or `og:image` (doc change 2 Mar 2026): https://developers.google.com/search/docs/appearance/google-images#specify-preferred-image

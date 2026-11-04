@@ -32,9 +32,11 @@ Use this checklist after a substantial edit. Fix failures before returning the w
 
 ## Sources and provenance
 
-- [Google developer documentation style guide: active voice](https://developers.google.com/style/voice) — prefer an explicit actor when it improves responsibility and clarity, while retaining passive voice when the actor is irrelevant or intentionally de-emphasized.
-- [GOV.UK: identify user needs](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/plan-manage-content/identify-user-needs/) — content should help a defined person complete a real task and should be grounded in evidence.
-- [Mailchimp voice and tone](https://styleguide.mailchimp.com/voice-and-tone/) — stable voice can adapt its tone to the reader's situation; clarity outranks forced entertainment.
-- [George Orwell, “Politics and the English Language”](https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/) — useful pressure toward concrete, economical language, including the crucial permission to break a rule before producing worse prose.
+All four sources resolved when checked 2026-11-04. They are style guidance, not volatile facts.
+
+- [Google developer documentation style guide: active voice](https://developers.google.com/style/voice): prefer an explicit actor when it improves responsibility and clarity, while retaining passive voice when the actor is irrelevant or intentionally de-emphasized.
+- [GOV.UK: identify user needs](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/plan-manage-content/identify-user-needs/): content should help a defined person complete a real task and should be grounded in evidence.
+- [Mailchimp voice and tone](https://styleguide.mailchimp.com/voice-and-tone/): stable voice can adapt its tone to the reader's situation; clarity outranks forced entertainment.
+- [George Orwell, “Politics and the English Language”](https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/): useful pressure toward concrete, economical language, including the crucial permission to break a rule before producing worse prose.
 
 This package reconstructs Tushar Mehta's earlier `humanize` draft, which credited the MIT-licensed `remove-ai-slop` and `no-ai-slop` skills plus the Slashskills design-audit verdict system. This version retains the voice fingerprint, evidence tiers, format register, and over-correction guard while removing universal bans and rigid output requirements.
