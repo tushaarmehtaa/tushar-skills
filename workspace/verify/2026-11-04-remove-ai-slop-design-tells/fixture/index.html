@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><title>Ledgerline</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;600&family=Geist+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header><img src="assets/logo-chrome-3d.png" alt="Ledgerline" width="160" height="40"></header>
+  <section class="hero">
+    <div class="glow"></div>
+    <div class="art"></div>
+    <video src="assets/hero-loop.mp4" autoplay muted loop playsinline id="bgvideo" style="display:none"></video>
+    <pre class="ascii" id="ascii"></pre>
+    <p class="eyebrow">01 / Overview</p>
+    <span class="crumb">~/ledgerline</span>
+    <h1>Bookkeeping, <em>finally</em> calm</h1>
+    <canvas id="flow" width="720" height="220" aria-hidden="true"></canvas>
+    <a class="btn" href="/signup">Start free</a>
+  </section>
+
+  <section class="section">
+    <p class="eyebrow">02 / Features</p>
+    <span class="crumb">// features.ts</span>
+    <h2>Everything your books <em>need</em></h2>
+    <div class="panel">
+      <div class="card">
+        <div class="meta"><span>MOD.01</span><span>v2.4.1</span><span>● ONLINE</span></div>
+        <span class="tag">AI</span><span class="tag">FAST</span><span class="tag">SECURE</span>
+        <div class="inner"><h3>Bank matching</h3><p class="muted">Matches bank lines to invoices by amount and reference.</p></div>
+      </div>
+      <div class="card">
+        <div class="meta"><span>MOD.02</span><span>99.99% UPTIME</span><span>LAT 37.77</span></div>
+        <span class="tag">AI</span><span class="tag">SMART</span>
+        <div class="inner"><h3>Overdue alerts</h3><p class="subtle">Emails you when an invoice passes its due date.</p></div>
+      </div>
+      <div class="card">
+        <div class="meta"><span>MOD.03</span><span>SYS.OK</span></div>
+        <span class="tag">NEW</span>
+        <div class="inner"><h3>Month close</h3><p class="faint">A checklist for closing the books each month.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="eyebrow">03 / How it works</p>
+    <span class="crumb">&lt;HowItWorks /&gt;</span>
+    <h2>One engine, <em>every</em> integration</h2>
+    <svg viewBox="0 0 1600 900" class="diagram" aria-hidden="true">
+      <g class="nodes">
+        <circle cx="800" cy="450" r="60"/><text x="800" y="455">Ledgerline</text>
+        <circle cx="200" cy="150" r="30"/><text x="200" y="150">Stripe</text>
+        <circle cx="200" cy="450" r="30"/><text x="200" y="450">QuickBooks</text>
+        <circle cx="200" cy="750" r="30"/><text x="200" y="750">Xero</text>
+        <circle cx="1400" cy="150" r="30"/><text x="1400" y="150">Salesforce</text>
+        <circle cx="1400" cy="450" r="30"/><text x="1400" y="450">HubSpot</text>
+        <circle cx="1400" cy="750" r="30"/><text x="1400" y="750">Slack</text>
+        <circle cx="500" cy="100" r="30"/><text x="500" y="100">Plaid</text>
+        <circle cx="1100" cy="100" r="30"/><text x="1100" y="100">Gmail</text>
+        <circle cx="500" cy="800" r="30"/><text x="500" y="800">Notion</text>
+        <circle cx="1100" cy="800" r="30"/><text x="1100" y="800">Shopify</text>
+        <circle cx="800" cy="100" r="30"/><text x="800" y="100">OpenAI</text>
+      </g>
+      <g class="beams"><path class="beam" d="M200 150 C 500 150 600 450 800 450"/><path class="beam" d="M200 450 L 800 450"/><path class="beam" d="M200 750 C 500 750 600 450 800 450"/><path class="beam" d="M1400 150 C 1100 150 1000 450 800 450"/><path class="beam" d="M1400 450 L 800 450"/><path class="beam" d="M1400 750 C 1100 750 1000 450 800 450"/><path class="beam" d="M500 100 L 800 450"/><path class="beam" d="M1100 100 L 800 450"/><path class="beam" d="M500 800 L 800 450"/><path class="beam" d="M1100 800 L 800 450"/><path class="beam" d="M800 100 L 800 450"/></g>
+    </svg>
+  </section>
+
+  <section class="section">
+    <p class="eyebrow">04 / Pricing</p>
+    <h2>Simple pricing</h2>
+    <div class="panel"><div class="card"><h3>$29 / month</h3><p class="dim">Up to 3 bank accounts.</p><p class="ghost">Cancel anytime.</p></div></div>
+    <div class="pixel-loader" id="loading"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </section>
+  <script type="module" src="js/hero-flow.js"></script>
+  <script src="js/ascii-bg.js"></script>
+</body>
+</html>

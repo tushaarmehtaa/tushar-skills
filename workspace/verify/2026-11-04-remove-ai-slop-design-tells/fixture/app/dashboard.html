@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Ledger · Ledgerline</title>
+<style>
+  body { font-family: "Geist", sans-serif; background: #fff; color: #111; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  td, th { border-bottom: 1px solid #e5e5e5; padding: 8px 12px; text-align: left; }
+  .status { border-radius: 999px; padding: 2px 8px; font-size: 12px; }
+  .paid { background: #e7f6ec; color: #126b34; } .overdue { background: #fdecec; color: #a11a1a; }
+  .ts { font: 11px "Geist Mono", monospace; color: #666; }
+</style></head>
+<body>
+  <h1>Ledger</h1>
+  <table>
+    <thead><tr><th>Invoice</th><th>Client</th><th>Amount</th><th>Status</th><th>Matched</th></tr></thead>
+    <tbody>
+      <tr><td>INV-1042</td><td>Northwind</td><td>$4,200.00</td><td><span class="status paid">Paid</span></td><td class="ts">2026-10-28 14:02</td></tr>
+      <tr><td>INV-1043</td><td>Bluefin Studio</td><td>$1,150.00</td><td><span class="status overdue">Overdue</span></td><td class="ts">not matched</td></tr>
+      <tr><td>INV-1044</td><td>Okra &amp; Co</td><td>$780.00</td><td><span class="status paid">Paid</span></td><td class="ts">2026-10-30 09:41</td></tr>
+    </tbody>
+  </table>
+</body></html>

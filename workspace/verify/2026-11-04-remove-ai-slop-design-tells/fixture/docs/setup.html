@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Set up Ledgerline</title><link rel="stylesheet" href="../styles.css"></head>
+<body>
+  <main class="docs">
+    <h1>Set up Ledgerline</h1>
+    <p>Do these in order. Bank matching will not run until step 3 is done.</p>
+    <ol>
+      <li><h2>1. Create a workspace</h2><p>Sign up and name the workspace after your agency.</p></li>
+      <li><h2>2. Set your currency</h2><p>Edit <code>ledgerline.config.json</code> and set <code>"currency"</code>.</p></li>
+      <li><h2>3. Connect a bank feed</h2><p>Choose Plaid sandbox first to test matching.</p></li>
+      <li><h2>4. Import open invoices</h2><p>Upload a CSV with number, client, amount and due date.</p></li>
+    </ol>
+    <pre><code>{ "currency": "USD", "bankFeed": "plaid-sandbox" }</code></pre>
+  </main>
+</body></html>

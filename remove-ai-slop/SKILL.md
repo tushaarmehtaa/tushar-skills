@@ -141,46 +141,62 @@ Confirm appearance-dependent findings in the render. Cite the exact role, repeti
 
 Treat these as strong presumptions when repeated across unrelated page roles or unsupported by repo evidence. Otherwise score them as contextual signals.
 
-### Layout and component signals
+Read [design tells](references/design-tells.md) before judging any design candidate in this phase. It has the detection sweep to run, what each current tell looks like in code, why it reads as generated, a before/after repair, and when it is not slop. Items marked † below have a full entry there. The entries are dated; check them against what is saturated at execution time.
 
-- Centered badge or pill → oversized H1 → two CTAs → three equal feature cards
-- Uniform three-column icon, heading, and body cards regardless of content type
-- Numbered `01 / 02 / 03` steps used for content that is not sequential
-- Bento layouts that flatten unrelated ideas into decorative tiles
-- Nested cards and forced equal heights for unequal content
-- Four equal footer columns regardless of information architecture
-- Full-viewport hero with a vague headline and no product evidence
-- Generic offset composition used only to look editorial
-- One card component or data schema forced onto three or more semantic roles
-- `rounded-2xl`, identical borders, or identical shadows applied to nearly every surface
-- Rounded-square icon tiles above every feature heading
-- Default shadcn or starter-kit styling left unmodified
+Many current tells arrive as one assembled look, which the reference calls the 2026 kit. When four or more kit members share the first viewport or the same landing template, report them as one convergence finding with every member listed, not as separate findings.
 
-### Color and effect signals
+### Typography
 
-- Purple-to-blue, indigo-to-pink, or similar default gradient dominating the hero or CTA
-- Gradient text on the primary headline
-- Grid or dot backgrounds used as generic technology texture
-- Warm amber and cream, safe emerald, or lavender used without product or brand justification
-- Competing accent colors without semantic roles
-- Grain, ambient spotlights, glow, glass, stripes, and decorative pseudo-elements
-- Three or more decorative effects stacked in one region
-- Low-contrast gray text on dark backgrounds; report this separately as a quality defect when contrast fails
-
-### Typography signals
-
-- Inter, Geist, Space Grotesk, or Instrument Serif chosen by default rather than for product fit
+- Instrument Serif on every display headline, usually with negative tracking tight enough to make letters collide †
+- Italicized accent words in headlines, often switching to a serif for one word †
+- Inter, Geist, or Space Grotesk chosen by default rather than for product fit
 - Space Grotesk and Instrument Serif paired as a fashionable shortcut
 - Monospace used for ordinary prose
 - Hero type that consumes the viewport without earning that emphasis
-- Italic serif applied to one hero word as decoration
 - All-caps labels repeated across every section
 - Flat hierarchy or too many competing display styles
 
 Do not flag a common font merely for being common. Flag the absence of intentional roles, fit, and hierarchy.
 
-### Motion signals
+### Color and surface
 
+- One base color at many opacities, or many unnamed gray steps, standing in for hierarchy †
+- A 1px translucent border on nearly every section, card, and stat; nested bordered cards †
+- Squircle corners (`corner-shape`, squircle libraries) applied to every surface †
+- Dark mode gradient hero: a colored glow or blurred blob behind a near-black headline area †
+- Purple-to-blue, indigo-to-pink, or similar default gradient dominating the hero or CTA
+- Gradient text on the primary headline
+- Warm amber and cream, safe emerald, or lavender used without product or brand justification
+- Competing accent colors without semantic roles
+- `rounded-2xl`, identical shadows, glass, glow, or stripes applied to nearly every surface
+- Three or more decorative effects stacked in one region
+- Low-contrast gray text on dark backgrounds; report this separately as a quality defect when contrast fails
+
+### Layout chrome
+
+- Tag and chip rows on every card that filter nothing and repeat the heading †
+- Dividers between every section, `divide-y` everywhere, or a ruled page frame with crosshair marks †
+- Section numbering such as `01 /`, `[01]`, `§1`, or `N°01` on content that is not a sequence †
+- Code breadcrumbs such as `~/features`, `// how it works`, or `<Pricing />` as section labels †
+- Over-detailed UI: sub-12px mono metadata, fake version strings, status dots, coordinates, and corner marks used as texture †
+- Centered badge or pill, then an oversized H1, two CTAs, and three equal feature cards
+- Uniform three-column icon, heading, and body cards regardless of content type
+- Bento layouts that flatten unrelated ideas into decorative tiles
+- Forced equal heights for unequal content
+- Four equal footer columns regardless of information architecture
+- Full-viewport hero with a vague headline and no product evidence
+- Generic offset composition used only to look editorial
+- One card component or data schema forced onto three or more semantic roles
+- Rounded-square icon tiles above every feature heading
+- Default shadcn or starter-kit styling left unmodified
+
+### Motion and texture
+
+- Dithered shader or image backgrounds with no imaging, print, or retro subject †
+- ASCII overlay drawn over an autoplaying background video †
+- Pixel-grid loaders and pixel fonts that appear only in loading states †
+- Pretext showpieces: marketing copy laid out around moving shapes or the cursor with `@chenglou/pretext` †
+- Grain, ambient spotlights, and decorative pseudo-elements used as generic texture
 - Bounce or elastic easing on routine controls
 - Staggered fade-in applied to every section or list
 - Load animation on content that needs no temporal explanation
@@ -188,14 +204,23 @@ Do not flag a common font merely for being common. Flag the absence of intention
 - Animation of width, height, padding, or margin
 - Missing `prefers-reduced-motion`; report this as a quality defect
 
-### Imagery and data signals
+### Imagery and backgrounds
 
+- Infinite canvas homepages and dot or line grid backgrounds used as generic technology texture †
+- Borrowed fine art: impressionist painting backgrounds, classical busts, and Renaissance imagery behind unrelated software †
+- Over-detailed diagrams: the more nodes, animated beams, and orbiting logos, the stronger the tell †
 - Abstract 3D blobs, orbs, brains, or neural networks used as generic AI product imagery
 - Generic team-at-laptop stock photography
 - Smooth, symmetrical AI illustration that does not match the product’s subject
 - The same image reused for unrelated claims or routes
 - Screenshots that hide the actual product behind decorative framing
 - Charts with implausible data, unsuitable chart type, missing axes or units, illegible labels, inaccessible color coding, or no stated takeaway
+
+### Branding
+
+- Disco, chrome, holographic, or mirror-ball logos rendered as raster effects in place of a vector mark †
+
+Before flagging any motif, check whether it is the product or a documented identity used consistently. A pixel mascot drawn across the whole brand is a system; a pixel loader that appears nowhere else is a tell. Repair the job a motif was faking (grouping, hierarchy, character, evidence). Do not answer slop by stripping every border, serif, texture, and color.
 
 ## Phase 5: Measure convergence and fit
 
@@ -223,7 +248,7 @@ Score every non-hard design candidate with this transparent heuristic:
 - `+2` repeated across three or more distinct contexts
 - `+2` conflicts with the page job, content shape, or documented brand
 - `+2` visually dominates the rendered page
-- `+1` co-occurs with two or more other generic defaults
+- `+1` co-occurs with two or more other generic defaults, including members of the 2026 kit in [design tells](references/design-tells.md#the-2026-kit)
 - `+1` harms comprehension or action hierarchy
 - `-2` has a concrete functional or brand justification supported by evidence
 
@@ -429,7 +454,7 @@ P1. [element] — [why it is intentional, specific, and effective]
 
 Critique the artifact, not its author. Be direct about objective hard slop: write “This placeholder is exposed as finished copy. Remove it,” not “You may want to consider refining it.” For visual defaults, state the rendered evidence and confidence rather than presenting taste as fact.
 
-For every actionable source decision, show the exact before and after when the replacement can be grounded in repository evidence. When content or product intent is missing, state the required decision instead of generating speculative alternatives. Use real product copy and existing tokens rather than placeholders. Ground rewritten claims in cited repository evidence. Treat `UNVERIFIED` and `BLOCKED — CONTENT REQUIRED` as report-only statuses; never write them into user-facing copy. When rendering is available, compare the same route, viewport, state, data, and animation setting.
+For every actionable source decision, show the exact before and after when the replacement can be grounded in repository evidence. When content or product intent is missing, state the required decision instead of generating speculative alternatives. Use real product copy and existing tokens rather than placeholders. Ground rewritten claims in cited repository evidence. Use `BLOCKED — DESIGN DECISION REQUIRED` when a repair needs a brand decision the repository cannot supply, such as replacing a logo or choosing a new type role; never redraw a brand mark or pick a new brand typeface without the owner. Treat `UNVERIFIED`, `BLOCKED — CONTENT REQUIRED`, and `BLOCKED — DESIGN DECISION REQUIRED` as report-only statuses; never write them into user-facing copy. When rendering is available, compare the same route, viewport, state, data, and animation setting.
 
 Do not use canonical replacements such as flat black, one accent, 8px radii, a two-column list, uniformly terse prose, or default casual voice unless the product evidence supports them. State the intended design or copy job first, then propose the smallest repair that performs it.
 
@@ -454,7 +479,7 @@ After editing:
 4. Confirm type roles and button states form coherent systems.
 5. Check hierarchy, overflow, contrast, focus, semantics, and reduced motion.
 6. Re-run the route comparison and confirm unlike page roles no longer share a thoughtless template.
-7. Confirm the repair did not replace one cliché with another.
+7. Confirm the repair did not replace one cliché with another, and that removing borders, dividers, or texture kept grouping and hierarchy through spacing, alignment, and type.
 8. Re-extract the copy manifest and confirm all hard-ban counts reach zero.
 9. Re-run copy clustering and confirm unlike page roles diverge while terminology remains coherent.
 10. Verify every material claim is sourced, scoped, narrowed, marked `UNVERIFIED`, or removed.
