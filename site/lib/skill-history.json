@@ -1,8 +1,8 @@
 {
   "agent-instructions": {
     "added": "2026-06-16",
-    "updated": "2026-08-08",
-    "changes": 2
+    "updated": "2026-11-04",
+    "changes": 3
   },
   "ai-cost-audit": {
     "added": "2026-08-07",
@@ -11,18 +11,18 @@
   },
   "ai-product-development": {
     "added": "2026-08-07",
-    "updated": "2026-08-08",
-    "changes": 2
+    "updated": "2026-11-04",
+    "changes": 3
   },
   "analytics": {
     "added": "2026-03-07",
-    "updated": "2026-08-08",
-    "changes": 2
+    "updated": "2026-11-04",
+    "changes": 3
   },
   "auth-implementation": {
     "added": "2026-03-07",
-    "updated": "2026-08-08",
-    "changes": 2
+    "updated": "2026-11-04",
+    "changes": 3
   },
   "changelog": {
     "added": "2026-03-01",
@@ -31,13 +31,13 @@
   },
   "cold-outreach": {
     "added": "2026-08-07",
-    "updated": "2026-08-08",
-    "changes": 2
+    "updated": "2026-11-04",
+    "changes": 3
   },
   "credit-metering": {
     "added": "2026-03-06",
-    "updated": "2026-08-08",
-    "changes": 2
+    "updated": "2026-11-04",
+    "changes": 3
   },
   "decision-doc": {
     "added": "2026-03-22",
@@ -56,8 +56,13 @@
   },
   "email-with-resend": {
     "added": "2026-03-07",
-    "updated": "2026-08-08",
-    "changes": 2
+    "updated": "2026-11-04",
+    "changes": 3
+  },
+  "fact-check": {
+    "added": "2026-11-04",
+    "updated": "2026-11-04",
+    "changes": 1
   },
   "fundraising": {
     "added": "2026-08-07",
@@ -66,38 +71,28 @@
   },
   "humanize": {
     "added": "2026-09-01",
-    "updated": "2026-09-01",
-    "changes": 1
+    "updated": "2026-11-04",
+    "changes": 2
   },
   "image-editing": {
     "added": "2026-09-09",
     "updated": "2026-09-09",
     "changes": 1
   },
-  "interface-design": {
-    "added": "2026-06-22",
-    "updated": "2026-08-08",
-    "changes": 2
-  },
-  "landing-copy": {
-    "added": "2026-03-07",
-    "updated": "2026-08-08",
-    "changes": 9
-  },
   "landing-page": {
     "added": "2026-09-01",
-    "updated": "2026-09-01",
-    "changes": 1
+    "updated": "2026-11-04",
+    "changes": 2
   },
   "mobile-first": {
     "added": "2026-09-01",
-    "updated": "2026-09-01",
-    "changes": 1
+    "updated": "2026-11-04",
+    "changes": 2
   },
   "payments-with-dodo": {
     "added": "2026-08-07",
-    "updated": "2026-08-08",
-    "changes": 2
+    "updated": "2026-11-04",
+    "changes": 3
   },
   "performance-diagnosis": {
     "added": "2026-06-16",
@@ -106,8 +101,8 @@
   },
   "product-experiments": {
     "added": "2026-06-20",
-    "updated": "2026-08-08",
-    "changes": 2
+    "updated": "2026-11-04",
+    "changes": 3
   },
   "product-launch": {
     "added": "2026-08-07",
@@ -119,15 +114,10 @@
     "updated": "2026-08-08",
     "changes": 2
   },
-  "product-teardown": {
-    "added": "2026-03-22",
-    "updated": "2026-08-08",
-    "changes": 2
-  },
   "rate-limit": {
     "added": "2026-06-20",
-    "updated": "2026-08-08",
-    "changes": 3
+    "updated": "2026-11-04",
+    "changes": 4
   },
   "readme": {
     "added": "2026-03-22",
@@ -141,8 +131,8 @@
   },
   "search-ready": {
     "added": "2026-08-07",
-    "updated": "2026-08-08",
-    "changes": 2
+    "updated": "2026-11-04",
+    "changes": 3
   },
   "skill-creator": {
     "added": "2026-03-07",
@@ -151,13 +141,18 @@
   },
   "social-sharing": {
     "added": "2026-03-07",
-    "updated": "2026-08-08",
-    "changes": 2
+    "updated": "2026-11-04",
+    "changes": 3
   },
   "supabase": {
     "added": "2026-06-16",
-    "updated": "2026-08-08",
-    "changes": 4
+    "updated": "2026-11-04",
+    "changes": 5
+  },
+  "taste-evals": {
+    "added": "2026-11-04",
+    "updated": "2026-11-04",
+    "changes": 1
   },
   "ui-copy": {
     "added": "2026-03-22",
@@ -171,7 +166,7 @@
   },
   "who-to-sell-to": {
     "added": "2026-10-13",
-    "updated": "2026-10-13",
-    "changes": 1
+    "updated": "2026-11-04",
+    "changes": 3
   }
 }

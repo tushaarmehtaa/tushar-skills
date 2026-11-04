@@ -4,12 +4,20 @@ Audited 4 Nov 2026 against `main` at 6b65b09. Covers 34 of the 35 skills. `remov
 
 Every volatile claim was checked live on 4 Nov 2026 against vendor docs, changelogs, pricing pages or the npm registry. Full claim tables with file:line, status and source URL are in [`evidence/`](evidence/). The six claims that drive the top of the ranking were checked a second time independently: Sentry v11 data collection, the Supabase grants change, Google's FAQ result removal, AI SDK 7 stream helpers, Claude Code's AGENTS.md loading and Google's Search generative AI control.
 
+## Status, 4 Nov 2026
+
+The top 10 actions are applied on branch `claude/skill-audit-807de4`: 16 skills updated, landing-copy merged into landing-page, interface-design and product-teardown retired with redirects, fact-check and taste-evals added, and a validator rule that fails any skill citing a web source without a check date. The catalog is now 34 skills.
+
+Still open from this report: the demo-video rewrite and license check, ai-cost-audit's pricing-dimension checklist, dated facts for fundraising and product-launch, skill-creator's spec fields, and the talk-notes, talk-clips and seo-newsroom candidates. None of the changed skills has a new runtime test yet.
+
+Two claims in this report were corrected after a fact-check pass: the Supabase grants enforcement date is scheduled, not confirmed, and the Sentry `withSentryConfig` move is cited to the Next.js migration page.
+
 ## Summary
 
 | Skill | Verdict | Why | Effort |
 |---|---|---|---|
 | analytics | Update now | Sentry v11 (23 Sep) collects identity, cookies, headers and bodies by default. The skill treats capture as opt-in. PostHog flush advice contradicts PostHog. | S |
-| supabase | Update now | Since 30 Oct, new tables need explicit GRANTs or the Data API returns 42501. No mention of new API keys, legacy key removal or `getClaims()`. | S |
+| supabase | Update now | New projects no longer auto-grant new tables, and enforcement on existing projects was scheduled for 30 Oct. Missing GRANTs return 42501. No mention of new API keys, legacy key removal or `getClaims()`. | S |
 | ai-product-development | Rewrite | Streaming reference teaches AI SDK 5/6 as "current". On v7 the helpers are deprecated and `usage` changed meaning, so the billing example under-bills or double-counts. | M |
 | agent-instructions | Rewrite | Claude Code reads AGENTS.md only when no CLAUDE.md exists (since 18 Sep). Following the skill can silently hide existing guidance. | S |
 | auth-implementation | Update | Calls Auth.js v5 "current". It is still beta and in maintenance mode. No Better Auth path. Duplicates supabase's RLS and SSR guidance. | M |
@@ -70,7 +78,7 @@ Every volatile claim was checked live on 4 Nov 2026 against vendor docs, changel
 
 ## Cross-cutting findings
 
-**The rebuild fixed prices and broke dates.** The August rebuild removed nearly every model name, price and limit and replaced them with "verify against current docs". That is why most code shapes are still right three months later. It also replaced dates with the word "current". None of the 10 platform skills dates a claim. So the skills didn't flag the vendor default changes that shipped after August: Sentry v11 (23 Sep), Supabase grants (30 Oct) and Claude Code AGENTS.md (18 Sep). QUALITY.md asks for "date and cite ... or require live verification". In practice the skills do neither for defaults.
+**The rebuild fixed prices and broke dates.** The August rebuild removed nearly every model name, price and limit and replaced them with "verify against current docs". That is why most code shapes are still right three months later. It also replaced dates with the word "current". None of the 10 platform skills dates a claim. So the skills didn't flag the vendor default changes that shipped after August: Sentry v11 (23 Sep), Supabase grants (scheduled 30 Oct) and Claude Code AGENTS.md (18 Sep). QUALITY.md asks for "date and cite ... or require live verification". In practice the skills do neither for defaults.
 
 **Vendor skills compete with the vendors.** Every vendor-named skill now has an official counterpart on skills.sh (queried through its search API on 4 Nov 2026):
 
@@ -150,12 +158,12 @@ Ranked by how wrong each skill is today. Status key: STALE = wrong today. AGING 
 
 ### 1. analytics: STALE, privacy risk
 - `references/sentry.md:21-27` treats request data capture as something you enable. **@sentry/nextjs 11.0.0 (23 Sep 2026) removed `sendDefaultPii`.** With `dataCollection` unset, it collects user identity, cookies, headers, bodies and query parameters by default. Sources: [Sentry v10 to v11 migration](https://docs.sentry.io/platforms/javascript/migration/v10-to-v11/), [Sentry blog, 28 Aug 2026](https://blog.sentry.io/datacollection-control-panel/).
-- `sentry.md:15`: in v11, `withSentryConfig` moved to `@sentry/nextjs/config`.
+- `sentry.md:15`: in v11, `withSentryConfig` moved to `@sentry/nextjs/config` ([Next.js v10 to v11 migration](https://docs.sentry.io/platforms/javascript/guides/nextjs/migration/v10-to-v11/)).
 - `references/posthog.md:22-38`: the init template is the old Provider shape. PostHog now uses `instrumentation-client.ts` with `defaults: '2026-08-30'` ([PostHog Next.js docs](https://posthog.com/docs/libraries/next-js)).
 - `posthog.md:74` advises against `flushAt: 1`. PostHog's own guide sets `flushAt: 1, flushInterval: 0` and `await shutdown()` for short-lived functions. Following the skill drops server events on serverless.
 
 ### 2. supabase: STALE, breaks new tables
-- `SKILL.md:17` treats grants as a lock-down step. **Since 30 Oct 2026, new tables in `public` are not reachable through the Data API without explicit GRANTs** to `anon`, `authenticated` and `service_role`. Without them, PostgREST returns 42501. New projects have defaulted to this since 30 May. Sources: [Supabase changelog 45329](https://supabase.com/changelog/45329-breaking-change-tables-not-exposed-to-data-and-graphql-api-automatically), [Securing your API](https://supabase.com/docs/guides/api/securing-your-api).
+- `SKILL.md:17` treats grants as a lock-down step. **New tables in `public` stop being reachable through the Data API without explicit GRANTs** to `anon`, `authenticated` and `service_role`, and PostgREST returns 42501. New projects default to this since a gradual rollout from 30 May 2026. Enforcement on existing projects was scheduled for 30 Oct 2026. The changelog announces it in advance, and the docs (updated 22 Oct) still describe auto-grants on existing projects, so no first-party source confirms the switch happened. Explicit GRANTs in the migration are correct either way. Sources: [Supabase changelog 45329](https://supabase.com/changelog/45329-breaking-change-tables-not-exposed-to-data-and-graphql-api-automatically), [Securing your API](https://supabase.com/docs/guides/api/securing-your-api).
 - Missing: `sb_publishable_` and `sb_secret_` keys, removal of legacy anon and service keys ("late 2026, TBC"), asymmetric JWT signing keys and `getClaims()` ([API keys](https://supabase.com/docs/guides/api/api-keys), [signing keys](https://supabase.com/docs/guides/auth/signing-keys)).
 - `SKILL.md:16`: "`migration up` is not a substitute for remote deployment" is imprecise. `migration up --linked` applies to remote.
 
@@ -227,7 +235,7 @@ Judged against QUALITY.md's first line: a skill "should change how an agent work
 
 ### Merge
 - **landing-copy into landing-page.** Both fire on "improve my landing page". landing-page's `references/architecture.md` proof-by-claim table and review lenses repeat landing-copy's claim and proof ledger (`landing-copy/SKILL.md:41-52`, `references/claim-first.md:34-50`). Make copy and positioning a mode of landing-page. Keep `claim-first.md` and `guide.md` as references. Cost: landing-copy has 57 installs and landing-page has 2. Existing local installs keep working. The new slug matches the broader job people search for.
-- **Supabase guidance into one owner.** auth-implementation step 7, `references/clerk.md` and `references/supabase-auth.md` duplicate supabase's RLS, grants and SSR guidance. The 30 Oct grants change would need fixing in both. supabase owns it, and auth-implementation links to it.
+- **Supabase guidance into one owner.** auth-implementation step 7, `references/clerk.md` and `references/supabase-auth.md` duplicate supabase's RLS, grants and SSR guidance. The grants change would need fixing in both. supabase owns it, and auth-implementation links to it.
 - **One PostHog adapter.** `analytics/references/posthog.md` and `product-experiments/references/posthog.md` are two adapters. product-experiments reads like it didn't know the other exists. Share one.
 - **Pricing experiments.** The "Experiment safely" section in `payments-with-dodo/references/implementation-guide.md:70-72` is a weaker copy of product-experiments. Link instead.
 
