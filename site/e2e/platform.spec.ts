@@ -48,8 +48,8 @@ test.describe("slashskills platform", () => {
     await page.goto("/");
     await page.keyboard.press("l");
     const rows = page.locator(".v-row");
-    await expect(rows).toHaveCount(35);
-    for (let i = 0; i < 35; i++) {
+    await expect(rows).toHaveCount(34);
+    for (let i = 0; i < 34; i++) {
       const row = rows.nth(i);
       const slug = (await row.locator(".nm .rl").textContent())!;
       await expect(row.locator(".badge.tagchat"), slug).toHaveCount(chat.has(slug) ? 1 : 0);

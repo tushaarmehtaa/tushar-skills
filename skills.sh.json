@@ -7,7 +7,6 @@
       "description": "Decide what to make before you make it.",
       "skills": [
         "user-insights",
-        "product-teardown",
         "decision-doc",
         "product-spec"
       ]
@@ -19,9 +18,9 @@
         "agent-instructions",
         "supabase",
         "auth-implementation",
-        "interface-design",
         "ui-copy",
         "ai-product-development",
+        "taste-evals",
         "payments-with-dodo",
         "credit-metering",
         "rate-limit",
@@ -35,6 +34,7 @@
         "remove-ai-slop",
         "mobile-first",
         "performance-diagnosis",
+        "fact-check",
         "search-ready",
         "social-sharing",
         "readme",
@@ -47,7 +47,6 @@
       "title": "Grow",
       "description": "Find people, earn trust, and learn what works.",
       "skills": [
-        "landing-copy",
         "landing-page",
         "image-editing",
         "demo-video",

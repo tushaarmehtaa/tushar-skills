@@ -84,7 +84,7 @@ export function InstallMenu({ slugs }: { slugs: string[] }) {
               {all ? `Just /${current} →` : "Install all 35 instead →"}
             </button>
           ) : (
-            <span>Installs all 35 skills. Pick one in the list below.</span>
+            <span>Installs all {slugs.length} skills. Pick one in the list below.</span>
           )}
         </div>
       </div>

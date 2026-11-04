@@ -30,6 +30,15 @@ interface Release {
 
 const RELEASES: Release[] = [
   {
+    date: "2026-11-04",
+    entries: [
+      { type: "skill", text: "added /fact-check: traces every number, quote and date in a draft to a source you can open, then hands back a claim ledger and the fixes" },
+      { type: "skill", text: "added /taste-evals: proves a prompt or model change made posts, captions or copy better, with blind comparisons and a judge checked against real hits and flops first" },
+      { type: "update", text: "merged /landing-copy into /landing-page and retired /interface-design and /product-teardown; old links redirect. 34 skills total" },
+      { type: "update", text: "updated 15 skills against vendor docs checked 4 Nov 2026, including Sentry v11 privacy defaults, Supabase grants and keys, AI SDK 7, AGENTS.md loading in Claude Code, and Google's FAQ and AI Overviews changes" },
+    ],
+  },
+  {
     date: "2026-10-13",
     entries: [
       { type: "skill", text: "added /who-to-sell-to: an interview that finds your ideal customer from your real paid and lost deals, then hands back a one-page report with the ICP up top and the plan behind a click; 35 skills total" },

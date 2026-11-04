@@ -2,6 +2,7 @@ import Link from "next/link";
 import { SkillInstall } from "./brand/skill-install";
 import { SkillRun } from "./brand/skill-run";
 import { SkillIcon } from "./brand/skill-icon";
+import { NEW_SLUGS } from "@/lib/brand-shared";
 import { SourceReader } from "./source-reader";
 import { PackageDisclosure } from "./package-disclosure";
 import { RuntimeLogo } from "./runtime-logo";
@@ -69,7 +70,7 @@ export function SkillDetail({
         proof.run.filesChanged ? `${proof.run.filesChanged} ${proof.run.filesChanged === 1 ? "file" : "files"} changed` : "no files changed",
       ]
     : [];
-  const imgs = proof?.images && (skill.slug === "landing-page" || skill.slug === "interface-design" || skill.slug === "image-editing" || skill.slug === "remove-ai-slop" || skill.slug === "mobile-first")
+  const imgs = proof?.images && (skill.slug === "landing-page" || skill.slug === "image-editing" || skill.slug === "remove-ai-slop" || skill.slug === "mobile-first")
     ? { before: proof.images.before.replace("-mobile", ""), after: proof.images.after.replace("-mobile", "") }
     : null;
 
@@ -86,7 +87,7 @@ export function SkillDetail({
           <div>
             <h1 className="sktitle">
               <span>/{skill.slug}</span>
-              {skill.slug === "who-to-sell-to" && <span className="badge">NEW</span>}
+              {NEW_SLUGS.includes(skill.slug) && <span className="badge">NEW</span>}
               {popular && <span className="badge pop">POPULAR</span>}
             </h1>
             <p className="skout">{profile.outcome}</p>

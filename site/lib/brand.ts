@@ -1,14 +1,13 @@
 import { SKILL_DISPLAY } from "./canvas";
 import { GROUP_IDS, GROUP_ORDER, getProfile } from "./profiles";
 import { getAllSkills } from "./skills";
-import type { BrandSkill } from "./brand-shared";
+import { NEW_SLUGS, type BrandSkill } from "./brand-shared";
 
 /** Shown first on the homepage, before the rest in profile order. */
 const FIRST = [
-  "who-to-sell-to", "remove-ai-slop", "mobile-first", "deploy-check", "landing-page", "interface-design",
+  "who-to-sell-to", "remove-ai-slop", "mobile-first", "deploy-check", "landing-page", "fact-check",
   "supabase", "search-ready", "user-insights", "changelog", "product-spec", "agent-instructions",
 ];
-const NEW_SLUGS = ["who-to-sell-to"];
 
 /** Popular is data, not decoration: the four most installed skills. */
 export function buildBrandSkills(bySlug: Record<string, number>): BrandSkill[] {

@@ -33,41 +33,6 @@
       }
     }
   },
-  "interface-design": {
-    "request": "Redesign the dashboard page (app/dashboard) so it works as the real home screen for a flat sharing expenses: who owes whom, what needs settling, recent activity. Implement it in the existing Next.js + plain CSS setup.",
-    "summary": "Rebuilt the dashboard as a settle-up screen: your balance, the fewest payments to clear debts, and recent activity.",
-    "excerpt": [
-      "Your position: \"You owe ₹1,365.87\", followed by the action that clears it (\"Pay Arjun ₹1,365.87\"). Owing is shown in amber and being owed in green, and the words say which it is, so the colour isn't the only signal.",
-      "To settle: the fewest payments needed to clear everyone's balances, each with a Record payment button. A one-line note explains that balances are combined, which is why you might pay someone you never directly owed.",
-      "Undo: recording a payment, deleting an expense and adding one all show a message with Undo, so nothing needs a confirmation step.",
-      "The numbers are correct. The four balances sum to zero. Adding ₹4,000 paid by Kabir correctly moves him from −₹1,365.87 to +₹1,634.13."
-    ],
-    "images": {
-      "before": "/proof/interface-design/before.jpg",
-      "after": "/proof/interface-design/after.jpg",
-      "caption": "Tallyroom dashboard at 1440px. A flat expense table became a settle-up screen with balances and payments."
-    },
-    "run": {
-      "agent": "Claude Code",
-      "version": "2.1.295",
-      "date": "2026-10-09",
-      "durationSec": 326,
-      "triggered": "auto",
-      "filesChanged": 5
-    },
-    "caveat": "It replaced the old Settled flags with made-up payment records, and changes are lost on reload.",
-    "pair": {
-      "kind": "screenshots",
-      "before": {
-        "label": "Your dashboard",
-        "image": "/proof/interface-design/before.jpg"
-      },
-      "after": {
-        "label": "After /interface-design",
-        "image": "/proof/interface-design/after.jpg"
-      }
-    }
-  },
   "landing-page": {
     "request": "Rework the Tallyroom homepage so it actually convinces housemates to sign up. Right now it says nothing specific about the product. Build the improved page in the codebase.",
     "summary": "Rewrote the Tallyroom homepage around who owes what in a flat, with a live example flat in place of a placeholder image.",
@@ -432,35 +397,6 @@
       "after": {
         "label": "After /humanize",
         "text": "Ledgerly Sync is live\n\nToday we're launching Ledgerly Sync. It connects your bank accounts, payment processors, and invoicing tools to Ledgerly, so you can see all of your finances in one place."
-      }
-    }
-  },
-  "landing-copy": {
-    "request": "Our landing page (index.html) isn't converting and it reads like every other SaaS site. Rewrite the page copy using the real facts in product-notes.md. Don't invent numbers.",
-    "summary": "Rewrote a vet-clinic scheduling page from product notes, swapping vague claims for sourced facts and real pricing.",
-    "excerpt": [
-      "Hero: \"Unlock the Power of Next-Generation Scheduling\" became \"Stop spending Monday morning texting people to cover sick calls.\" It now says who it's for (vet clinics) and how it works (draft rota, cover by text).",
-      "No \"saves 3 hours\" or \"67% less time\". The 4.5-hour figure is an average from 38 managers at onboarding. The 1.5-hour figure is a median from 22 managers after 8 weeks, and it's self-reported.",
-      "The quote: \"Dana R., Riverbend Animal Hospital\" is marked as a fictional sample in the notes. Replace it with a real quote you have permission to use."
-    ],
-    "run": {
-      "agent": "Claude Code",
-      "version": "2.1.295",
-      "date": "2026-10-09",
-      "durationSec": 43,
-      "triggered": "auto",
-      "filesChanged": 1
-    },
-    "caveat": "It did not view the page in a browser, so the layout went unchecked.",
-    "pair": {
-      "kind": "text",
-      "before": {
-        "label": "Your hero copy",
-        "text": "Tidepool is an all-in-one AI-powered platform that streamlines your workflow and empowers your team to achieve more."
-      },
-      "after": {
-        "label": "After /landing-copy",
-        "text": "Tidepool is shift scheduling for independent veterinary clinics. It drafts your weekly rota from staff availability and your coverage rules, and when someone calls in sick, it texts eligible staff and fills the shift for you."
       }
     }
   },
@@ -1139,36 +1075,6 @@
       "after": {
         "label": "The email",
         "text": "Hi Ritika,\n\nYour Sep 29 post said Nestfold's top resident complaint this quarter is money between flatmates (the gas cylinder, the party), and that your team gets pulled in when it shouldn't. I also saw that the Community Ops Associate role includes mediating cost-sharing disputes.\n\nI'm building Tallyroom to keep those arguments between the flatmates. Each flat logs who paid for what, sees a running balance, and gets the fewest payments needed to settle up. It works in INR.\n\nTo be upfront: we're pre-launch. 31 people in 2 test flats used it in September, and we haven't worked with a co-living operator yet. That's why I'm asking about a small pilot rather than a rollout.\n\nWould you be open to a 20-minute call to see whether a pilot in one or two Nestfold properties makes sense? If someone else owns this, I'd be grateful if you could point me to them."
-      }
-    }
-  },
-  "product-teardown": {
-    "request": "Before we rewrite Tallyroom's homepage, I want to understand how Splitwise sells itself on https://www.splitwise.com: what works, what doesn't, and what we should take for our own homepage. Save it as teardown.md.",
-    "summary": "Read Splitwise's homepage, listed what works and what doesn't, and turned it into four changes for Tallyroom's homepage.",
-    "excerpt": [
-      "I've written the teardown to `teardown.md`. One limit first: I only had a text fetch of the page, never a rendered view. So I couldn't judge layout, images or mobile, and the fetch paraphrased most of Splitwise's body copy.",
-      "The headline says what it does. \"Split expenses with friends,\" and the subhead names the everyday situations: trips, housemates, a partner.",
-      "It never says why Splitwise rather than a spreadsheet or the group chat.",
-      "Currency: the dashboard and your latest commit use ₹, but the pricing page shows $."
-    ],
-    "run": {
-      "agent": "Claude Code",
-      "version": "2.1.295",
-      "date": "2026-10-09",
-      "durationSec": 78,
-      "triggered": "auto",
-      "filesChanged": 1
-    },
-    "caveat": "It studied splitwise.com through one text fetch, never a rendered page, so layout went unjudged.",
-    "pair": {
-      "kind": "data",
-      "before": {
-        "label": "Your homepage hero",
-        "text": "        <span className=\"eyebrow\">✨ Introducing Tallyroom</span>\n        <h1>Revolutionize the Way You Manage Shared Expenses</h1>\n        <p className=\"lede\">\n          Unlock the power of seamless, AI-driven expense splitting. Tallyroom is the\n          all-in-one platform that empowers you to effortlessly elevate your financial\n          harmony with friends, roommates, and beyond.\n        </p>\n        <div className=\"cta-row\">\n          <a className=\"btn btn-primary\" href=\"/pricing\">Get Started Today 🚀</a>\n          <a className=\"btn btn-ghost\" href=\"/dashboard\">Learn More</a>\n        </div>"
-      },
-      "after": {
-        "label": "What to take",
-        "text": "- Replace the hype. Cut \"Revolutionize\", \"AI-driven\", \"Enterprise-grade\", \"your team\" and the emoji. Write a headline that names the household-bills job, followed by three sections built from the Flat 4B dashboard.\n- Lead with \"one subscription covers the whole flat.\" It's already in your pricing FAQ, and Splitwise's page has nothing like it. Check it against your billing logic first.\n- Show \"from $3/mo\" on the homepage.\n- Shrink the nav. It has 7 links, and three of them (Dashboard, Groups, Activity) go to `/dashboard`. Cut it to Pricing, FAQ, Log in and the main button."
       }
     }
   },

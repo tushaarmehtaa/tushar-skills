@@ -14,6 +14,9 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/icp-interview", destination: "/who-to-sell-to", permanent: true },
+      { source: "/landing-copy", destination: "/landing-page", permanent: true },
+      { source: "/product-teardown", destination: "/landing-page", permanent: true },
+      { source: "/interface-design", destination: "/", permanent: true },
     ];
   },
 };

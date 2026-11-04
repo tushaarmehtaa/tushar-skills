@@ -8,15 +8,6 @@
       "3 MB wireframe → real table"
     ]
   },
-  "interface-design": {
-    "ask": "Redesign the dashboard as the real home screen for a shared flat: who owes whom, what needs settling, recent activity.",
-    "type": "screenshots",
-    "headline": "It opens on what you owe and the one payment that clears it.",
-    "chips": [
-      "Fewest payments to settle up",
-      "Undo instead of confirm steps"
-    ]
-  },
   "landing-page": {
     "ask": "Rework our homepage so it actually convinces housemates to sign up. Right now it says nothing specific about the product.",
     "type": "screenshots",
@@ -254,24 +245,6 @@
         "powerful, seamless, and cutting-edge",
         "revolutionize"
       ]
-    }
-  },
-  "landing-copy": {
-    "ask": "Our landing page isn't converting and reads like every other SaaS site. Rewrite the copy from the real facts in product-notes.md. Don't invent numbers.",
-    "type": "rewrite",
-    "headline": "It says who it's for and what it does. Every claim comes from your notes.",
-    "rewrite": {
-      "beforeTitle": "Your hero",
-      "before": "Unlock the Power of Next-Generation Scheduling\n\nTidepool is an all-in-one AI-powered platform that streamlines your workflow and empowers your team to achieve more.",
-      "afterTitle": "After /landing-copy",
-      "after": "Stop spending Monday morning texting people to cover sick calls.\n\nTidepool is shift scheduling for independent veterinary clinics. It drafts your weekly rota from staff availability and your coverage rules, and when someone calls in sick, it texts eligible staff and fills the shift for you.",
-      "cut": [
-        "AI-powered",
-        "Enterprise-grade security",
-        "Join thousands of happy customers.",
-        "Contact us to learn more."
-      ],
-      "note": "Pricing now states the real terms: $6 per staff member per month, $60 minimum, 30-day trial with no card."
     }
   },
   "product-spec": {
@@ -864,28 +837,6 @@
       "after": "Your Sep 29 post said Nestfold's top resident complaint this quarter is money between flatmates (the gas cylinder, the party), and that your team gets pulled in when it shouldn't.",
       "note": "Says plainly you're pre-launch: 31 people in 2 test flats, no co-living operator customers yet."
     }
-  },
-  "product-teardown": {
-    "ask": "Before we rewrite our homepage, show me how Splitwise sells itself: what works, what doesn't, and what we should take for ours.",
-    "type": "findings",
-    "headline": "Cut the hype, name the job, and lead with one subscription for the whole flat.",
-    "notes": [
-      {
-        "tone": "good",
-        "title": "Works",
-        "text": "The headline says what it does: \"Split expenses with friends.\""
-      },
-      {
-        "tone": "bad",
-        "title": "Doesn't",
-        "text": "Pro has no price anywhere on the page."
-      },
-      {
-        "tone": "open",
-        "title": "Take this",
-        "text": "Show \"from $3/mo\" and cut the 7-link nav to Pricing, FAQ, Log in and the main button."
-      }
-    ]
   },
   "demo-video": {
     "ask": "Make a ~30-second demo video we can post with our launch announcement on X. Render it to an MP4.",

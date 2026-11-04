@@ -8,8 +8,8 @@ test("long queries reflow and empty search has a working recovery", async ({ pag
   await expect(page.getByText("Nothing matches that.")).toBeVisible();
   await page.getByRole("button", { name: "Clear search", exact: true }).click();
   await expect(page.getByRole("searchbox")).toHaveValue("");
-  await expect(page.getByRole("tab", { name: /^grow\s*12$/i })).toHaveAttribute("aria-selected", "true");
-  await expect(page.locator(".v-row")).toHaveCount(12);
+  await expect(page.getByRole("tab", { name: /^grow\s*11$/i })).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator(".v-row")).toHaveCount(11);
 });
 
 test("search results stay close to the search box", async ({ page }) => {
@@ -21,8 +21,8 @@ test("search results stay close to the search box", async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto("/");
     await page.keyboard.press("/");
-    await page.getByRole("searchbox").fill("design");
-    await expect(page.locator(".v-row").first()).toContainText("interface-design");
+    await page.getByRole("searchbox").fill("supabase");
+    await expect(page.locator(".v-row").first()).toContainText("supabase");
     await expect(page.locator(".v-row").first()).toBeInViewport({ ratio: 1 });
   }
 });
@@ -30,8 +30,8 @@ test("search results stay close to the search box", async ({ page }) => {
 test("mobile installer is inline, one tap, and appears before the run", async ({ page }) => {
   for (const width of [320, 390, 768]) {
     await page.setViewportSize({ width, height: 844 });
-    await page.goto("/interface-design");
-    const installer = page.getByRole("region", { name: "Install /interface-design" });
+    await page.goto("/supabase");
+    const installer = page.getByRole("region", { name: "Install /supabase" });
     const copy = installer.getByRole("button", { name: "Copy install command" });
     await copy.scrollIntoViewIfNeeded();
     await expect(copy).toBeInViewport();
@@ -93,10 +93,14 @@ test("a hash inside the clamped reader opens it on load", async ({ page }) => {
 test("package links reveal hidden reference files", async ({ page }) => {
   await page.goto("/ai-product-development");
   await page.getByRole("button", { name: "Read the full skill", exact: true }).click();
-  const link = page.locator('.reader-file:visible .prose a[href^="#package-file-"]').first();
-  const href = await link.getAttribute("href");
+  // The first link that opens another file, not a heading inside this one.
+  const href = await page.evaluate(() =>
+    [...document.querySelectorAll<HTMLAnchorElement>('.reader-file:not([hidden]) .prose a[href^="#package-file-"]')]
+      .map((a) => a.getAttribute("href")!)
+      .find((h) => document.getElementById(h.slice(1))?.classList.contains("reader-file")),
+  );
   expect(href).toBeTruthy();
-  await link.click();
+  await page.locator(`.reader-file:visible .prose a[href="${href}"]`).first().click();
   const target = page.locator(`[id="${href!.slice(1)}"]`);
   await expect(target).toBeVisible();
   await expect(target).toBeFocused();
@@ -113,13 +117,13 @@ test("every in-page link on a skill page has a target", async ({ page }) => {
 });
 
 test("previous and next skill links walk the library", async ({ page }) => {
-  await page.goto("/interface-design");
+  await page.goto("/supabase");
   const next = page.locator(".nextrow a").last();
-  await expect(next).toContainText("/ui-copy");
+  await expect(next).toContainText("/auth-implementation");
   await next.click();
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("/ui-copy");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("/auth-implementation");
   await page.locator(".nextrow a").first().click();
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("/interface-design");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("/supabase");
 });
 test("search and every group are on screen at 390px without scrolling sideways", async ({
   page,

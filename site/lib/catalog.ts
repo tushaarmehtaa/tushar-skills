@@ -123,6 +123,14 @@ export const CATALOG = {
     capabilities: ["filesystem", "shell", "network"],
     support: { "claude-code": "untested", codex: "untested", cursor: "untested" },
   },
+  "fact-check": {
+    category: "workflow",
+    tags: ["fact-checking", "claims", "sources", "citations", "publishing"],
+    author: "tushaarmehtaa",
+    surfaces: ["coding-agent", "claude-app"],
+    capabilities: ["network", "user-files"],
+    support: { "claude-code": "untested", codex: "untested", cursor: "untested" },
+  },
   fundraising: {
     category: "planning",
     tags: ["fundraising", "venture-capital", "pitch", "deck", "investors", "startups"],
@@ -137,22 +145,6 @@ export const CATALOG = {
     author: "tushaarmehtaa",
     surfaces: ["coding-agent", "claude-app", "chatgpt"],
     capabilities: ["user-files"],
-    support: { "claude-code": "untested", codex: "untested", cursor: "untested" },
-  },
-  "interface-design": {
-    category: "design",
-    tags: ["frontend", "interface", "design-system", "ui", "interaction", "responsive"],
-    author: "tushaarmehtaa",
-    surfaces: ["coding-agent"],
-    capabilities: ["filesystem", "shell", "browser"],
-    support: { "claude-code": "untested", codex: "untested", cursor: "untested" },
-  },
-  "landing-copy": {
-    category: "marketing",
-    tags: ["copy", "landing-page", "positioning", "conversion", "headlines", "claims"],
-    author: "tushaarmehtaa",
-    surfaces: ["coding-agent", "claude-app", "chatgpt"],
-    capabilities: ["browser", "user-files"],
     support: { "claude-code": "untested", codex: "untested", cursor: "untested" },
   },
   "landing-page": {
@@ -211,14 +203,6 @@ export const CATALOG = {
     capabilities: ["user-files"],
     support: { "claude-code": "untested", codex: "untested", cursor: "untested" },
   },
-  "product-teardown": {
-    category: "workflow",
-    tags: ["teardown", "competitor", "positioning", "ux", "copy", "research"],
-    author: "tushaarmehtaa",
-    surfaces: ["coding-agent", "claude-app", "chatgpt"],
-    capabilities: ["browser", "network", "user-files"],
-    support: { "claude-code": "untested", codex: "untested", cursor: "untested" },
-  },
   "rate-limit": {
     category: "devops",
     tags: ["rate-limit", "upstash", "redis", "security", "api", "abuse-prevention"],
@@ -273,6 +257,14 @@ export const CATALOG = {
     author: "tushaarmehtaa",
     surfaces: ["coding-agent"],
     capabilities: ["filesystem", "shell", "network"],
+    support: { "claude-code": "untested", codex: "untested", cursor: "untested" },
+  },
+  "taste-evals": {
+    category: "ai",
+    tags: ["evals", "llm-judge", "prompts", "blind-comparison", "calibration"],
+    author: "tushaarmehtaa",
+    surfaces: ["coding-agent"],
+    capabilities: ["filesystem", "shell", "user-files"],
     support: { "claude-code": "untested", codex: "untested", cursor: "untested" },
   },
   "ui-copy": {

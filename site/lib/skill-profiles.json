@@ -2,7 +2,6 @@
   "groupOrder": {
     "shape": [
       "user-insights",
-      "product-teardown",
       "decision-doc",
       "product-spec"
     ],
@@ -10,9 +9,9 @@
       "agent-instructions",
       "supabase",
       "auth-implementation",
-      "interface-design",
       "ui-copy",
       "ai-product-development",
+      "taste-evals",
       "payments-with-dodo",
       "credit-metering",
       "rate-limit",
@@ -22,6 +21,7 @@
       "remove-ai-slop",
       "mobile-first",
       "performance-diagnosis",
+      "fact-check",
       "search-ready",
       "social-sharing",
       "readme",
@@ -30,7 +30,6 @@
       "skill-creator"
     ],
     "grow": [
-      "landing-copy",
       "landing-page",
       "image-editing",
       "demo-video",
@@ -51,7 +50,7 @@
       "useWhen": "Use when product, event, billing or interview data has to inform a product decision.",
       "skipWhen": "Skip it if you want personas from snapshot columns or proof of cause; observational results stay non-causal.",
       "why": "Your app already knows what users want. It's in the events, the feedback and the requests. Read it together and you know what to build next, with the numbers to back it.",
-      "next": "product-teardown",
+      "next": "who-to-sell-to",
       "outputContract": "Distinguish two states:\n\n- **Executed analysis:** evidence ledger, metric definitions, data-quality findings, results with denominators/uncertainty, limitations, and decisions.\n- **Query plan:** schema mapping, executable queries, expected columns, validation queries, and interpretation rules, with no invented results.\n\nFor either state, include justified segments/cohorts only, privacy notes, alternative explanations, recommended action, and how to test it.",
       "outputSource": "Output contract",
       "proofTier": "run",
@@ -60,23 +59,6 @@
         "Cohort denominators and maturity are correct",
         "PII is minimized and access assumptions are explicit",
         "Observational results are never presented as causal"
-      ]
-    },
-    "product-teardown": {
-      "group": "shape",
-      "outcome": "A findings table on a product's copy, onboarding and pricing, each tied to evidence.",
-      "useWhen": "Use when you want to learn from another product's positioning, copy, UX, onboarding, pricing or trust signals.",
-      "skipWhen": "Skip it if you want to copy a product's words or assets, or guess its revenue from screenshots.",
-      "why": "Every good product is a pile of decisions you can learn from. Study how one handles copy, onboarding and pricing, and walk away with moves that fit your own product.",
-      "next": "decision-doc",
-      "outputContract": "Return:\n\n- scope and evidence ledger;\n- concise journey or page narrative;\n- findings table with evidence, lens, impact, confidence, and recommendation;\n- strengths worth preserving;\n- weaknesses or unanswered objections;\n- transferable principles mapped to the user's product, including when not to apply them;\n- access gaps and next evidence to collect.",
-      "outputSource": "Output contract",
-      "proofTier": "run",
-      "checks": [
-        "Capture date, viewport, and access boundary are stated",
-        "Every important claim ties to visible or sourced evidence",
-        "Unseen pricing and onboarding are marked unknown, not inferred",
-        "Findings state impact, confidence, and limitations"
       ]
     },
     "decision-doc": {
@@ -153,7 +135,7 @@
       "useWhen": "Use when adding sign-in, identity sync, account linking, roles or access control.",
       "skipWhen": "Skip it if you want a new identity provider picked for you; it keeps the one you have unless you decide to switch.",
       "why": "Sign-in is the easy part. Making every route check who's asking is the hard part. Get both right and nobody reads data that isn't theirs.",
-      "next": "interface-design",
+      "next": "supabase",
       "outputContract": "Report provider/version and identity model, files/migrations changed, access matrix and enforcement points, sync strategy, RLS/grants, environment-variable names, automated verification evidence, and manual dashboard/backfill/production checks.",
       "outputSource": "Output",
       "proofTier": "contract",
@@ -164,28 +146,11 @@
         "Replayed sync and account linking are tested"
       ]
     },
-    "interface-design": {
-      "group": "build",
-      "outcome": "A working interface whose tokens, states and layout follow from the product's job.",
-      "useWhen": "Use when creating or redesigning pages, dashboards, workflows or components.",
-      "skipWhen": "Skip it when only the words are wrong (ui-copy) or a finished page only breaks on phones (mobile-first).",
-      "why": "A good screen comes from the product's job, not a template. Design from the real content and every state, and people find what they came for.",
-      "next": "ui-copy",
-      "outputContract": "Deliver:\n\n1. implemented code or the explicitly requested design artifact;\n2. a short rationale connecting major decisions to product, content, and interaction evidence;\n3. the component/state coverage completed;\n4. assets, dependencies, or content requirements introduced;\n5. verification results at representative viewports and states;\n6. known gaps that still affect usability or fidelity.\n\nIf exploration was requested, provide genuinely distinct directions with tradeoffs and a recommended choice. Do not vary only palette and font.",
-      "outputSource": "Output contract",
-      "proofTier": "run",
-      "checks": [
-        "Renders checked at desktop and narrow mobile widths",
-        "Keyboard navigation, visible focus, and touch targets work",
-        "Contrast, reduced motion, and zoom behavior are checked",
-        "Placeholders and invented claims are removed"
-      ]
-    },
     "ui-copy": {
       "group": "build",
       "outcome": "Interface copy for every state, written against what the product actually does.",
       "useWhen": "Use when buttons, forms, errors, empty states or notifications must match system behavior and voice.",
-      "skipWhen": "Skip it for marketing pages (landing-copy) or to force a casual, lowercase voice onto the product.",
+      "skipWhen": "Skip it for marketing pages (landing-page) or to force a casual, lowercase voice onto the product.",
       "why": "Interface words are part of the product. Write them from what the code actually does, and users know what happens before they click.",
       "next": "ai-product-development",
       "outputContract": "### Audit\n\nDeliver manifest coverage, prioritized findings, exact source locations, before/after repairs grounded in behavior, decisions to preserve, and states or channels that could not be inspected.\n\n### Generate or flow rewrite\n\nOrganize copy by flow and state rather than a fixed list of fields:\n\n```text\n[Flow / screen / state]\nPurpose and system behavior:\nVisible copy:\nActions and destinations:\nAccessible names or announcements:\nVariables and localization notes:\nSource/content owner:\n```\n\n### Implement\n\nUpdate the correct source of truth, preserve unrelated strings, and report files changed, migrations or message-ID changes, rendered states checked, and unverified channels.",
@@ -304,7 +269,7 @@
       "group": "ship",
       "outcome": "Measured narrow-screen fixes with before and after numbers at 320, 375, 768 and 1440.",
       "useWhen": "Use when a page clips, overflows, stacks poorly or fails on touch.",
-      "skipWhen": "Skip it when the page's structure or message is wrong; fix that with landing-page or interface-design first.",
+      "skipWhen": "Skip it when the page's structure or message is wrong; fix that with landing-page first.",
       "why": "Most people meet your product on a phone. Fix what breaks between 320 and 768 pixels, measured before and after, and it works in their hand.",
       "next": "performance-diagnosis",
       "outputContract": "For an audit, provide the measurement table, ranked findings, preserved strengths, and sequenced repairs without editing files.\n\nFor a repair or build, report:\n\n- the observed failures and chosen responsive transformations;\n- files changed and meaningful product tradeoffs;\n- before/after measurements where a baseline existed;\n- widths, zoom levels, states, inputs, and motion preferences tested;\n- real-device or production checks that remain.\n\nDo not claim “mobile complete” from a single screenshot or the absence of document overflow.",
@@ -425,7 +390,7 @@
       "useWhen": "Use when authoring, improving, merging or validating SKILL.md packages.",
       "skipWhen": "Skip it for a one-off prompt; it packages workflows you repeat.",
       "why": "Any workflow you repeat is a skill waiting to be written. Package it with tests, and your agent does it the same good way every time.",
-      "next": "landing-copy",
+      "next": "readme",
       "outputContract": "Deliver:\n\n- the complete package, including changed resources;\n- a concise behavior summary and trigger boundary;\n- validation and eval results;\n- resources added, removed, or rerouted;\n- preserved behavior and intentional breaking changes;\n- remaining limitations or untested environments.\n\nRead [the authoring guide](references/guide.md) when selecting a multi-file resource structure, designing eval cases, merging packages, or diagnosing portability and routing failures.",
       "outputSource": "Output contract",
       "proofTier": "run",
@@ -436,28 +401,11 @@
         "Behavioral evals rerun after structural changes"
       ]
     },
-    "landing-copy": {
-      "group": "grow",
-      "outcome": "A landing-page copy deck built on one defensible claim and the proof behind it.",
-      "useWhen": "Use when product, pricing, campaign or waitlist pages need clearer positioning.",
-      "skipWhen": "Skip it if the page needs proof you don't have; it flags the gap instead of inventing numbers or urgency.",
-      "why": "Visitors decide in seconds. Lead with one claim you can prove, and they understand why it matters to them before they scroll.",
-      "next": "landing-page",
-      "outputContract": "### Audit or targeted rewrite\n\n```text\nPage job and intended buyer:\nCore claim and proof status:\nPriority findings: [impact, evidence, and source location]\nBefore -> after: [for grounded repairs]\nContent required: [missing facts, proof, or product decisions]\nPreserve: [effective language or structure]\nVerification and experiment recommendations:\n```\n\n### Generate or positioning\n\nDeliver:\n\n1. claim/evidence ledger;\n2. message architecture with the question each section answers;\n3. complete copy deck labelled by section and component;\n4. CTA destinations and commitment level;\n5. proof, asset, and content requirements;\n6. assumptions, excluded claims, and implementation notes;\n7. optional variants only when they test a stated hypothesis.",
-      "outputSource": "Output contract",
-      "proofTier": "run",
-      "checks": [
-        "Every material claim maps to product behavior or a source",
-        "Major propositions pass a competitor swap test",
-        "CTA text, destination, and actual commitment agree",
-        "No proof, statistic, urgency, or guarantee is invented"
-      ]
-    },
     "landing-page": {
       "group": "grow",
       "outcome": "A built or repaired landing page around one visitor, one decision and real proof.",
       "useWhen": "Use when a marketing page must do one clear job and needs building, repair or an audit.",
-      "skipWhen": "Skip it when only the words are wrong (landing-copy) or only the phone layout breaks (mobile-first).",
+      "skipWhen": "Skip it when only the phone layout breaks (mobile-first) or the words live inside the product (ui-copy).",
       "why": "A landing page has one job: help one visitor make one decision. Build it around that and real proof, and more of them say yes.",
       "next": "image-editing",
       "outputContract": "Return the implemented page or requested artifact, then summarize:\n\n- the visitor, decision, claim, and proof used;\n- material structure and design decisions;\n- what was changed and directly verified;\n- assumptions, missing evidence, and production work still requiring authorization;\n- the post-release measurement plan.\n\nIn audit mode, change nothing. Rank findings by their effect on comprehension, trust, action, accessibility, and performance, then recommend the smallest coherent repair.",
@@ -559,7 +507,7 @@
       "group": "grow",
       "outcome": "Your draft without generic AI patterns, still in your voice, with the changes listed.",
       "useWhen": "Use when writing sounds synthetic, repetitive, over-polished or unlike its author.",
-      "skipWhen": "Skip it when the substance is the problem; landing-copy, cold-outreach, readme or ui-copy fix content.",
+      "skipWhen": "Skip it when the substance is the problem; landing-page, cold-outreach, readme or ui-copy fix content.",
       "why": "Readers stop trusting text that sounds generated. Strip the AI patterns, keep the facts and the voice, and it reads like a person wrote it.",
       "next": "product-experiments",
       "outputContract": "Adapt the output to the size and mode.\n\nFor edit mode:\n\n1. Return the complete edited draft without inline commentary.\n2. Add a short `What changed` section grouped by material pattern or structural decision.\n3. Add `Preserved` when naming deliberate voice choices helps the user trust the edit.\n4. Add `Needs you` only for unresolved facts, claims, or voice decisions.\n\nFor a one-line or very short edit, return the edit and one sentence of rationale; do not force four empty sections.\n\nFor detect mode, list the pattern, exact excerpt, evidence tier, consequence, and repair direction. Also identify specific passages that already work. Do not rewrite unless requested.",
@@ -638,6 +586,40 @@
         "Company and customer facts are researched or labeled as told",
         "Hypotheses are never presented as evidence",
         "No example content remains in the report"
+      ]
+    },
+    "fact-check": {
+      "group": "ship",
+      "outcome": "A claim ledger with a source and status for every number, quote and date, plus the fixes.",
+      "useWhen": "Use when a post, deck, page, script or caption with facts in it is about to ship.",
+      "skipWhen": "Skip it when the voice is the problem (humanize) or you need research from scratch; it starts from a draft.",
+      "why": "Drafts fail on one wrong number or one quote nobody said. Every claim gets a source you can open or it gets relabelled or cut, and nothing is fixed by inventing a better-sounding fact.",
+      "next": "humanize",
+      "outputContract": "Return, in order:\n\n- mode and scope, including what was not checked;\n- blocking findings first: failed central claims, wrong rows, misquotes, unlabelled targets and company claims;\n- the claim ledger with status, source, event, publish and check dates, action and final wording;\n- counts by status that sum to the row count;\n- a change list, or the edited draft when asked;\n- questions only the author can answer.",
+      "outputSource": "Output",
+      "proofTier": "run",
+      "checks": [
+        "Every checkable unit in the final text maps to a ledger row",
+        "Every source was opened in this run, never a search snippet",
+        "No change introduced a new number, name or date",
+        "Status counts sum to the row count"
+      ]
+    },
+    "taste-evals": {
+      "group": "build",
+      "outcome": "An eval plan or results report with a calibrated judge, blind pairwise results and a pre-registered decision.",
+      "useWhen": "Use when a prompt, model or pipeline change has to prove its posts, captions or copy got better.",
+      "skipWhen": "Skip it for live traffic tests (product-experiments) or correctness and cost evals (ai-product-development).",
+      "why": "A judge that was never checked against real hits and flops can be confidently backwards. Calibrate it first, blind every comparison, write the rule before the run, and say so when the sample can't decide.",
+      "next": "product-experiments",
+      "outputContract": "Return one artifact:\n\n- eval plan: change and decision, held-out set, arms, judge and calibration plan, tripwires, pre-registered rule and n;\n- results report: manifest, judge calibration with intervals, tripwires, wins, losses and ties with an interval, human review and the decision;\n- audit: violations ranked by impact, the direction of each bias and whether the verdict stands.",
+      "outputSource": "Output",
+      "proofTier": "run",
+      "checks": [
+        "Held-out items are excluded in code from prompts, retrieval and anchors",
+        "The judge is calibrated against a bar set before the run",
+        "Both orders ran and the flip rate is reported",
+        "Language matches the interval"
       ]
     }
   }

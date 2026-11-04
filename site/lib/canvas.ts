@@ -2,14 +2,13 @@ export const TASK_GROUPS = {
   "shape-an-idea": [
     "product-spec",
     "decision-doc",
-    "product-teardown",
     "user-insights",
     "fundraising",
   ],
   "build-a-product": [
     "agent-instructions",
     "ai-product-development",
-    "interface-design",
+    "taste-evals",
     "mobile-first",
     "ui-copy",
     "supabase",
@@ -21,9 +20,9 @@ export const TASK_GROUPS = {
   ],
   "get-it-out-there": [
     "landing-page",
-    "landing-copy",
     "demo-video",
     "image-editing",
+    "fact-check",
     "search-ready",
     "social-sharing",
     "product-launch",
@@ -48,13 +47,11 @@ export const TASK_LABELS: Record<string, string> = {
   "earn-and-grow": "Earn & grow",
 };
 export const TASK_TITLES: Record<string, string> = {
-  "interface-design": "Design the interface",
   "ai-product-development": "Build the AI feature",
   "auth-implementation": "Let people sign in",
   supabase: "Give it a database",
   "product-spec": "Shape the product idea",
   "decision-doc": "Make the next decision",
-  "product-teardown": "Learn from a product",
   "user-insights": "Understand your users",
   fundraising: "Prepare to raise funding",
   "agent-instructions": "Give your agent context",
@@ -65,7 +62,6 @@ export const TASK_TITLES: Record<string, string> = {
   "performance-diagnosis": "Find what slows it down",
   "remove-ai-slop": "Make it feel like your product",
   "landing-page": "Build the landing page",
-  "landing-copy": "Write the landing page",
   "demo-video": "Show what it can do",
   "image-editing": "Make the right image",
   "search-ready": "Help people find it",
@@ -79,6 +75,8 @@ export const TASK_TITLES: Record<string, string> = {
   "ai-cost-audit": "Understand your AI costs",
   analytics: "Measure what matters",
   "who-to-sell-to": "Find who to sell to",
+  "fact-check": "Check every claim",
+  "taste-evals": "Prove the output got better",
   "cold-outreach": "Start a conversation",
   "product-experiments": "Test what could work",
   humanize: "Make your writing sound human",
@@ -102,11 +100,6 @@ export const SKILL_DISPLAY: Record<
   string,
   { summary: string; flow: string; icon: string }
 > = {
-  "interface-design": {
-    summary: "Build a thoughtful, usable interface.",
-    flow: "Brief → Interface",
-    icon: "design",
-  },
   "ai-product-development": {
     summary: "Work through models, tools, streaming and evaluation.",
     flow: "Input → Response",
@@ -131,11 +124,6 @@ export const SKILL_DISPLAY: Record<
     summary: "Weigh the options and document the decision.",
     flow: "Options → Decision",
     icon: "file",
-  },
-  "product-teardown": {
-    summary: "Study a product’s choices and trade-offs.",
-    flow: "Product → Insight",
-    icon: "search",
   },
   "user-insights": {
     summary: "Turn customer evidence into product decisions.",
@@ -186,11 +174,6 @@ export const SKILL_DISPLAY: Record<
     summary: "Build a page around your offer and its evidence.",
     flow: "Offer → Page",
     icon: "design",
-  },
-  "landing-copy": {
-    summary: "Explain your offer with clear, convincing copy.",
-    flow: "Offer → Message",
-    icon: "file",
   },
   "demo-video": {
     summary: "Turn a working product into a focused demo.",
@@ -251,6 +234,16 @@ export const SKILL_DISPLAY: Record<
     summary: "Choose useful events and verify your tracking.",
     flow: "Events → Measures",
     icon: "growth",
+  },
+  "fact-check": {
+    summary: "Trace every claim to a source before it ships.",
+    flow: "Draft → Ledger",
+    icon: "check",
+  },
+  "taste-evals": {
+    summary: "Prove a prompt change made the output better.",
+    flow: "Arms → Verdict",
+    icon: "ai",
   },
   "who-to-sell-to": {
     summary: "Find who buys from your real deals.",

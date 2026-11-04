@@ -24,3 +24,6 @@ export const AGENT_TABS: { id: Agent; label: string }[] = [
   { id: "codex", label: "Codex" },
   { id: "cursor", label: "Cursor" },
 ];
+
+/** Skills that carry the NEW badge on the homepage and their own page. */
+export const NEW_SLUGS = ["fact-check", "taste-evals"];

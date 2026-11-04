@@ -25,27 +25,27 @@ for (const [width, height] of [
     await page.setViewportSize({ width, height });
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await page.goto("/");
-    await page.getByRole("tab", { name: /^ship\s*9$/i }).click();
+    await page.getByRole("tab", { name: /^ship\s*10$/i }).click();
     await expect(page).toHaveURL(/group=ship/);
-    await expect(page.locator(".v-row")).toHaveCount(9);
-    await page.getByRole("tab", { name: /^all\s*35$/i }).click();
+    await expect(page.locator(".v-row")).toHaveCount(10);
+    await page.getByRole("tab", { name: /^all\s*34$/i }).click();
     await expect(page.locator(".v-row")).toHaveCount(12);
     await page.getByRole("button", { name: "Load more" }).click();
-    await expect(page.locator(".v-row")).toHaveCount(35);
+    await expect(page.locator(".v-row")).toHaveCount(34);
     await page.getByRole("heading", { level: 1 }).click();
     await page.keyboard.press("/");
     const search = page.getByRole("searchbox", { name: "Search skills" });
     await expect(search).toBeFocused();
-    await search.fill("interface-design");
-    await expect(page.locator(".v-row").first()).toContainText("interface-design");
-    await page.locator(".v-row").first().getByRole("link", { name: "interface-design" }).click();
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("/interface-design");
-    const installer = page.getByRole("region", { name: "Install /interface-design" });
+    await search.fill("supabase");
+    await expect(page.locator(".v-row").first()).toContainText("supabase");
+    await page.locator(".v-row").first().getByRole("link", { name: "supabase" }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("/supabase");
+    const installer = page.getByRole("region", { name: "Install /supabase" });
     await installer.getByRole("button", { name: "Copy install command" }).click();
-    await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(CMD("interface-design", "claude-code"));
+    await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(CMD("supabase", "claude-code"));
     await installer.getByRole("tab", { name: "Codex", exact: true }).click();
     await installer.getByRole("button", { name: /^Cop/ }).click();
-    await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(CMD("interface-design", "codex"));
+    await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(CMD("supabase", "codex"));
     await page.screenshot({ path: `test-results/skill-detail-${width}.png` });
     await page.goto("/");
     await page.screenshot({ path: `test-results/discovery-${width}.png` });
@@ -87,7 +87,7 @@ test("demo strip on a phone keeps the active tab in view without moving the page
   await page.getByRole("heading", { level: 1 }).click();
   const pageY = await page.evaluate(() => scrollY);
   await page.keyboard.press("5");
-  await expect.poll(() => fullyInStrip(/interface-design/)).toBe(true);
+  await expect.poll(() => fullyInStrip(/image-editing/)).toBe(true);
   await expect(strip).toHaveClass(/\bend\b/);
   await page.keyboard.press("1");
   await expect.poll(() => fullyInStrip(/remove-ai-slop/)).toBe(true);
@@ -96,8 +96,8 @@ test("demo strip on a phone keeps the active tab in view without moving the page
 });
 
 test("installer tabs work from the keyboard", async ({ page }) => {
-  await page.goto("/interface-design");
-  const installer = page.getByRole("region", { name: "Install /interface-design" });
+  await page.goto("/supabase");
+  const installer = page.getByRole("region", { name: "Install /supabase" });
   const tab = (name: string) => installer.getByRole("tab", { name, exact: true });
   await expect(tab("Claude Code")).toHaveAttribute("aria-selected", "true");
   await tab("Claude Code").focus();
@@ -119,13 +119,13 @@ test("installer tabs work from the keyboard", async ({ page }) => {
 });
 
 test("installer remembers the chosen agent across a reload and other skills", async ({ page }) => {
-  await page.goto("/interface-design");
-  const installer = page.getByRole("region", { name: "Install /interface-design" });
+  await page.goto("/supabase");
+  const installer = page.getByRole("region", { name: "Install /supabase" });
   await installer.getByRole("tab", { name: "Cursor", exact: true }).click();
   await expect.poll(() => page.evaluate(() => localStorage.getItem("slashskills:agent"))).toBe("cursor");
   await page.reload();
   await expect(installer.getByRole("tab", { name: "Cursor", exact: true })).toHaveAttribute("aria-selected", "true");
-  await expect(installer.locator(".cmd")).toHaveAttribute("data-command", CMD("interface-design", "cursor"));
+  await expect(installer.locator(".cmd")).toHaveAttribute("data-command", CMD("supabase", "cursor"));
   await page.goto("/rate-limit");
   await expect(
     page.getByRole("region", { name: "Install /rate-limit" }).getByRole("tab", { name: "Cursor", exact: true }),
@@ -134,15 +134,15 @@ test("installer remembers the chosen agent across a reload and other skills", as
 
 test("prompt mode hands the agent a project-scope install", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/interface-design");
-  const installer = page.getByRole("region", { name: "Install /interface-design" });
+  await page.goto("/supabase");
+  const installer = page.getByRole("region", { name: "Install /supabase" });
   await installer.getByRole("tab", { name: "As a prompt", exact: true }).click();
   await expect(installer.getByRole("combobox", { name: "Install for" })).toHaveCount(0);
-  const command = "npx skills add tushaarmehtaa/tushar-skills --skill interface-design -a claude-code -y";
+  const command = "npx skills add tushaarmehtaa/tushar-skills --skill supabase -a claude-code -y";
   await expect(installer.locator(".cmd")).toContainText(command);
   await installer.getByRole("button", { name: "Copy install command" }).click();
   await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toContain(`\`${command}\``);
   const prompt = await page.evaluate(() => navigator.clipboard.readText());
   expect(prompt).not.toContain(" -g ");
-  expect(prompt).toContain("interface-design");
+  expect(prompt).toContain("supabase");
 });
