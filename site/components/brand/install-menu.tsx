@@ -81,7 +81,7 @@ export function InstallMenu({ slugs }: { slugs: string[] }) {
         <div className="imenu-foot">
           {current ? (
             <button type="button" className="imenu-swap" onClick={() => setAll((v) => !v)}>
-              {all ? `Just /${current} →` : "Install all 35 instead →"}
+              {all ? `Just /${current} →` : "Install all 34 instead →"}
             </button>
           ) : (
             <span>Installs all {slugs.length} skills. Pick one in the list below.</span>

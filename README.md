@@ -4,7 +4,7 @@
 
 Reusable SKILL.md workflows from real projects. Install them in Codex, Claude Code, or Cursor; see what each skill needs before installing.
 
-The directory contains 35 focused skills. Each one owns a meaningful outcome rather than a single code snippet.
+The directory contains 34 focused skills. Each one owns a meaningful outcome rather than a single code snippet.
 
 **[Browse the directory →](https://www.slashskills.xyz)**
 
