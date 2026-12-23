@@ -53,7 +53,7 @@ export async function Footer() {
           </div>
           <div className="finstall">
             <h4>Install</h4>
-            <p>One line gets all 35. Add --skill name for just one.</p>
+            <p>One line gets all {skills.length}. Add --skill name for just one.</p>
             <CmdBar text={FOOTER_COMMAND} analytics={{ agent: "claude-code", skill: "all" }}>
               <div className="cmd" data-command={FOOTER_COMMAND}>
                 <span className="ln"><span className="p">$</span>npx skills add tushaarmehtaa/tushar-skills</span>

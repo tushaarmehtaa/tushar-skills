@@ -6,6 +6,8 @@ All notable changes to tushar-skills.
 
 ## [Unreleased]
 
+- added optional PostHog tracking to the site for page views, install copies and ZIP downloads, tagged `site: slashskills`, with session recording off; without the two `NEXT_PUBLIC_POSTHOG_*` variables the site runs as before
+- darkened the site's grey text to pass contrast checks, made the footer astronaut's click area match its body, cut its image from 311 KB to 31 KB, and made the footer skill count follow the catalog
 - added `fact-check`: audits a post, deck, page, script or caption claim by claim, traces every number, quote and date to a source you can open, and returns a claim ledger with a change list; nothing is "fixed" by inventing a better-sounding fact. Untested in runtimes
 - added `taste-evals`: proves a prompt, model or pipeline change made subjective output better, with a frozen held-out set, blind pairwise judging in both orders, a judge calibrated on real hits and flops before its score counts, and a decision rule written before the run. Untested in runtimes
 - merged `landing-copy` into `landing-page`, which now has a copy and positioning mode and one claim and proof ledger; dropped `interface-design` and `product-teardown`. Their pages redirect permanently, and `landing-page` audit mode keeps the teardown capture protocol. 34 skills total

@@ -2,7 +2,7 @@
 
 import { CanvasIcon } from "./canvas-icon";
 import { useEffect, useRef, useState } from "react";
-import { track } from "@vercel/analytics";
+import { trackEvent } from "@/lib/analytics";
 
 interface AnalyticsEvent {
   name: "install_copy";
@@ -54,7 +54,7 @@ export function CopyButton({
   async function handleCopy() {
     try {
       await navigator.clipboard.writeText(text);
-      if (analytics) track(analytics.name, analytics.properties);
+      if (analytics) trackEvent(analytics.name, analytics.properties);
       showStatus("copied");
     } catch {
       showStatus("failed");

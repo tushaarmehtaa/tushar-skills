@@ -8,10 +8,10 @@ import { skillHref } from "@/lib/canvas";
 interface Ring { rx: number; ry: number; n: number; size: number; speed: number; dir: 1 | -1 }
 interface Tile { slug: string; ring: Ring; phase: number; wob: number }
 
-/** Half the universe: 35 skill icons on three orbits above a crisp horizon. Hover an icon to pause. */
+/** Half the universe: every skill icon on three orbits above a crisp horizon. Hover an icon to pause. */
 export function FooterScene({ skills }: { skills: { slug: string; flow: string }[] }) {
   const scene = useRef<HTMLDivElement>(null);
-  const astro = useRef<HTMLButtonElement>(null);
+  const astro = useRef<HTMLDivElement>(null);
   const tileEls = useRef<(HTMLAnchorElement | null)[]>([]);
   const [dims, setDims] = useState({ w: 0, h: 0 });
   const [decor, setDecor] = useState<{ tw: { x: number; y: number; d: number }[]; dust: { x: number; y: number; s: number }[] }>({ tw: [], dust: [] });
@@ -179,22 +179,25 @@ export function FooterScene({ skills }: { skills: { slug: string; flow: string }
               <ellipse key={i} cx={layout.cx} cy={layout.cy} rx={r.rx} ry={r.ry} fill="none" stroke={["#D3CCB6", "#E0DAC8", "#E8E3D3"][i]} strokeWidth="1.5" strokeDasharray="2 9" strokeLinecap="round" />
             ))}
           </svg>
-          <button
-            type="button"
+          <div
             ref={astro}
             className={`astro ${spin ? "spin" : ""}`}
             style={{ width: layout.aw, marginLeft: -layout.aw / 2, top: layout.astroTop, marginTop: 0 }}
-            aria-label="The slashskills astronaut. Click to spin it."
-            onClick={() => {
-              setSpin(false);
-              requestAnimationFrame(() => setSpin(true));
-              window.setTimeout(() => setSpin(false), 950);
-              sparkBurst();
-            }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/astronaut.png" alt="" width={579} height={564} />
-          </button>
+            <img src="/brand/astronaut.webp" alt="" width={579} height={564} />
+            <button
+              type="button"
+              className="astro-hit"
+              aria-label="The slashskills astronaut. Click to spin it."
+              onClick={() => {
+                setSpin(false);
+                requestAnimationFrame(() => setSpin(true));
+                window.setTimeout(() => setSpin(false), 950);
+                sparkBurst();
+              }}
+            />
+          </div>
           {layout.tiles.map((t, i) => (
             <Link
               key={t.slug}

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { track } from "@vercel/analytics";
+import { trackEvent } from "@/lib/analytics";
 import type { ComponentProps, MouseEvent } from "react";
 
 type LinkProps = ComponentProps<typeof Link>;
@@ -18,7 +18,7 @@ export function TrackedLink({
   skill: string;
 }) {
   function handleClick(event: MouseEvent<HTMLAnchorElement>) {
-    track(eventName, { agent, skill });
+    trackEvent(eventName, { agent, skill });
     onClick?.(event);
   }
 

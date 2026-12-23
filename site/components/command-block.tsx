@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment, useEffect, useRef, useState } from "react";
-import { track } from "@vercel/analytics";
+import { trackEvent } from "@/lib/analytics";
 
 type Status = "idle" | "copied" | "failed";
 
@@ -26,7 +26,7 @@ export function CommandBlock({
   async function copy() {
     try {
       await navigator.clipboard.writeText(command);
-      if (analytics) track("install_copy", analytics);
+      if (analytics) trackEvent("install_copy", analytics);
       setStatus("copied");
     } catch {
       setStatus("failed");

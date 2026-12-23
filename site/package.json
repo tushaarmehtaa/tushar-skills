@@ -27,6 +27,7 @@
     "marked": "^17.0.3",
     "next": "^16.1.6",
     "postcss": "^8.5.6",
+    "posthog-js": "^1.467.8",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "simple-icons": "^16.23.0",

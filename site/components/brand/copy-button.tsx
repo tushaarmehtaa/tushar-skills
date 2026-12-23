@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { track } from "@vercel/analytics";
+import { trackEvent } from "@/lib/analytics";
 
 const REDUCED = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -60,7 +60,7 @@ export function useCopy(text: string, analytics?: { agent: string; skill: string
     setFailed(!ok);
     setCopied(ok);
     if (ok) {
-      if (analytics) track("install_copy", analytics);
+      if (analytics) trackEvent("install_copy", analytics);
       if (btn) burst(btn);
       if (bar) {
         bar.classList.remove("flash");
