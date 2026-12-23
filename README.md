@@ -23,6 +23,7 @@ The public catalog shows required access and supported surfaces.
 ## Developer tools
 
 - [Claude Code plugins](docs/claude-plugin.md): `slashskills` holds the 5 skills tested in Claude Code and is the one submitted to Anthropic's plugin directory. `slashskills-labs` holds the other 30.
+- [Web search with Exa](docs/web-search.md): connect Exa to the eight skills that research the web.
 - [Skill package checker](docs/skill-check.md): inspect your own SKILL.md packages locally.
 - [Machine-readable catalog](https://www.slashskills.xyz/skills.json) and [agent-readable index](https://www.slashskills.xyz/llms.txt).
 
@@ -57,6 +58,22 @@ Claude Code can also install them as plugins. `slashskills` holds the skills tes
 ```
 
 Plugin skills run with the plugin name as a prefix, such as `/slashskills:deploy-check`. Details in the [Claude Code plugin guide](docs/claude-plugin.md).
+
+## Web search with Exa
+
+Eight skills research the web, and they use [Exa](https://exa.ai) when it is connected: [`fact-check`](./fact-check/SKILL.md), [`who-to-sell-to`](./who-to-sell-to/SKILL.md), [`cold-outreach`](./cold-outreach/SKILL.md), [`fundraising`](./fundraising/SKILL.md), [`product-launch`](./product-launch/SKILL.md), [`decision-doc`](./decision-doc/SKILL.md), [`search-ready`](./search-ready/SKILL.md), [`ai-cost-audit`](./ai-cost-audit/SKILL.md).
+
+Connect it once:
+
+```bash
+# Claude Code
+claude mcp add --scope user --transport http exa https://mcp.exa.ai/mcp
+
+# Codex
+codex mcp add exa --url https://mcp.exa.ai/mcp
+```
+
+It is free to try without an API key. Codex opens an Exa sign-in page when you add it. Without Exa, the skills fall back to your agent's own web search. Cursor setup, API keys and what each skill searches for are in the [Exa setup guide](docs/web-search.md).
 
 ## Claude app
 

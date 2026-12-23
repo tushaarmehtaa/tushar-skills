@@ -30,6 +30,12 @@ interface Release {
 
 const RELEASES: Release[] = [
   {
+    date: "2026-12-24",
+    entries: [
+      { type: "update", text: "eight skills now research the web with Exa when it's connected: /fact-check, /who-to-sell-to, /cold-outreach, /fundraising, /product-launch, /decision-doc, /search-ready, /ai-cost-audit. free to try without a key, and they use your agent's own search if you skip it" },
+    ],
+  },
+  {
     date: "2026-11-04",
     entries: [
       { type: "skill", text: "added /fact-check: traces every number, quote and date in a draft to a source you can open, then hands back a claim ledger and the fixes" },

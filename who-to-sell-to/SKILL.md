@@ -29,6 +29,12 @@ State the mode you picked in one line, so the founder can correct it.
 3. **Read [references/frameworks.md](references/frameworks.md) once**, so follow-ups draw on the right ideas.
 4. **Open with a short briefing, then ask question 1.** In one message: what you found about the company (two to four lines, so the founder can fix it), how this works (about 10 to 15 questions, one at a time, a designed report at the end, 20 to 30 minutes), and the shortcut ("paste a deals list or CRM export any time and I'll skip ahead"). If something found online contradicts what the founder says, ask before assuming either is right.
 
+## Web search
+
+Use [Exa](https://exa.ai) for web research when its MCP tools are connected: `web_search_exa` finds pages and `web_fetch_exa` reads them. Otherwise use the runtime's own search and fetch tools, and mention once that Exa can be added at `https://mcp.exa.ai/mcp` (free to try without a key, checked 2026-12-24). Do not install it unless the user asks.
+
+Search for the company first, then each customer the founder named. Queries go to a third party, so search only public company names and facts. Never put deal values, lost-deal reasons or private contacts in a query.
+
 ## Run the interview
 
 Use [references/question-bank.md](references/question-bank.md). Adapt it to what you already know and skip what is answered, but keep the stage order: paying customers, then triggers, lost deals and buyers, then acquisition, then the second ICP if there is one, then content, then goals and capacity.

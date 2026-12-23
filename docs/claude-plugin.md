@@ -24,6 +24,8 @@ Restart Claude Code or reload plugins when prompted. Invoke a workflow explicitl
 
 Neither plugin has hooks, MCP servers, background processes, executables or user settings. Repository workflows still need the agent's normal file and terminal tools. Installing a plugin grants no permissions and triggers no deployment.
 
+Skills that research the web use Exa when you have connected it yourself. See [web search with Exa](web-search.md).
+
 To remove them:
 
 ```text

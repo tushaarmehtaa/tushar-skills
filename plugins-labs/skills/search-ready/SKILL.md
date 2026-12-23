@@ -35,6 +35,12 @@ Social preview tags, share images, and share links belong to the `social-sharing
 10. Do not change a Search Console AI control, add snippet limits, or block a crawler without the owner's decision. Each trades visibility and traffic for control.
 11. Re-fetch the deployed result, run relevant validators and performance checks, compare route samples, and report remaining blockers and maintenance needs.
 
+## Web search
+
+Use [Exa](https://exa.ai) for web research when its MCP tools are connected: `web_search_exa` finds pages and `web_fetch_exa` reads them. Otherwise use the runtime's own search and fetch tools, and mention once that Exa can be added at `https://mcp.exa.ai/mcp` (free to try without a key, checked 2026-12-24). Do not install it unless the user asks.
+
+Use Exa for competitors, audience questions, source ecosystems and platform documentation. It is not Google or Bing, so never report its result order as a ranking. Inspect the audited site with direct requests and a browser: fetched page text hides headers, redirects, robots rules and markup.
+
 ## Load conditional references
 
 - Read [technical SEO](references/technical-seo.md) for route sampling, diagnostics, structured data, implementation patterns, and validation.

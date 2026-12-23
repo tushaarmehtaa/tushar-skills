@@ -6,6 +6,7 @@ All notable changes to tushar-skills.
 
 ## [Unreleased]
 
+- eight skills now use Exa for web research when its MCP server is connected, and fall back to the agent's own search when it isn't: `fact-check`, `who-to-sell-to`, `cold-outreach`, `fundraising`, `product-launch`, `decision-doc`, `search-ready`, `ai-cost-audit`. Each one says what must stay out of a query. Setup for Claude Code, Codex and Cursor is in `docs/web-search.md`
 - added `fact-check`: audits a post, deck, page, script or caption claim by claim, traces every number, quote and date to a source you can open, and returns a claim ledger with a change list; nothing is "fixed" by inventing a better-sounding fact. Untested in runtimes
 - added `taste-evals`: proves a prompt, model or pipeline change made subjective output better, with a frozen held-out set, blind pairwise judging in both orders, a judge calibrated on real hits and flops before its score counts, and a decision rule written before the run. Untested in runtimes
 - merged `landing-copy` into `landing-page`, which now has a copy and positioning mode and one claim and proof ledger; dropped `interface-design` and `product-teardown`. Their pages redirect permanently, and `landing-page` audit mode keeps the teardown capture protocol. 34 skills total
